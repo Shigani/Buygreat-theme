@@ -207,6 +207,11 @@
         "type": "shopify://apps/ecombe-page-builder/blocks/app_embed/019acda3-2cf4-7ddf-930a-874774fcd7cf",
         "disabled": false,
         "settings": {}
+      },
+      "6229324783289618472": {
+        "type": "shopify://apps/layouthub-pagebuilder/blocks/app_embed/0199a7fe-f983-74e0-b5da-85bab934cee3",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
