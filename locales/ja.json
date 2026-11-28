@@ -62,7 +62,13 @@
       "share": "シェア",
       "share_url": "リンク",
       "success_message": "リンクがクリップボードにコピーされました",
-      "close": "共有を閉じる"
+      "close": "共有を閉じる",
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "pinterest": "ピン留めする",
+      "facebook_follow": "Facebookでフォローする",
+      "twitter_follow": "Twitterでフォローしてください",
+      "pinterest_follow": "Pinterestで私たちをフォローしてください"
     },
     "back_to_home_label": "ホーム",
     "advance_search": {
@@ -82,7 +88,15 @@
       "wrong_message": "正しい情報を入力してください"
     },
     "add_cart_note": {
-      "button_title": "注意"
+      "button_title": "注意",
+      "popup_title": "出品者へのメモを追加",
+      "save_button": "保存",
+      "cancel_title": "キャンセル"
+    },
+    "slider": {
+      "of": "の",
+      "next_slide": "右にスライド",
+      "previous_slide": "左にスライド"
     }
   },
   "date_formats": {
@@ -110,7 +124,8 @@
     "of": "/",
     "skip_to_product_info": "商品情報にスキップ",
     "total_reviews": "レビュー数の合計",
-    "star_reviews_info": "{{ rating_max }}つ星中{{ rating_value }}つ"
+    "star_reviews_info": "{{ rating_max }}つ星中{{ rating_value }}つ",
+    "skip_to_filter_info": "フィルター情報へスキップ"
   },
   "blogs": {
     "article": {
@@ -130,7 +145,9 @@
       "back_to_blog": "ブログに戻る",
       "share": "この記事を共有する",
       "success": "コメントが投稿されました。ありがとうございます。",
-      "success_moderated": "コメントが投稿されました。ブログが管理されているため、しばらくしてから公開されます。"
+      "success_moderated": "コメントが投稿されました。ブログが管理されているため、しばらくしてから公開されます。",
+      "previous_blog": "前の投稿",
+      "next_blog": "次の投稿"
     }
   },
   "onboarding": {
@@ -175,12 +192,83 @@
         "open_featured_media": "ギャラリービューで掲載されているメディアを開く",
         "open_media": "ギャラリービューで掲載されているメディア{{ index }}を開く",
         "play_model": "3Dビューアーの再生",
-        "play_video": "ビデオを再生"
+        "play_video": "ビデオを再生",
+        "gallery_viewer": "ギャラリービューアー",
+        "load_image": "ギャラリービューで画像{{ index }}を読み込む",
+        "load_model": "3Dモデル {{ index }} をギャラリービューでロード",
+        "load_video": "ギャラリービューでビデオ {{ index }} を再生する",
+        "image_available": "画像 {{ index }} がギャラリービューで利用可能になりました"
       },
-      "view_full_details": "詳細を表示する"
+      "view_full_details": "詳細を表示する",
+      "select_options": "オプションを選択してください",
+      "quick_view_close": "クイックビューを閉じる",
+      "new_badge": "新着",
+      "countdown_timer": {
+        "days": "日数",
+        "hours": "時間",
+        "minutes": "分",
+        "seconds": "秒"
+      },
+      "back_in_stock_notify": {
+        "button": "この商品の入荷を通知する",
+        "Popup_heading": "この商品の入荷時にメールで通知",
+        "email_placeholder": "メールアドレスを入力してください",
+        "submit": "利用可能になったら通知する",
+        "Email_Body_First_Title": "～のときに通知してください",
+        "Email_Body_Last_Title": "利用可能になる"
+      },
+      "placeholder_title": "商品名",
+      "placeholder_price": "0円",
+      "preorder": "予約注文",
+      "out_of_stock": "在庫切れ",
+      "type": "タイプ",
+      "barcode": "バーコード",
+      "sku": "SKU",
+      "inventory_status": {
+        "availability": "限定",
+        "in_stock": "在庫あり！",
+        "out_of_stock": "在庫切れです！",
+        "in_stock_label": "在庫あり",
+        "medium_stock": "中容量ストック",
+        "low_stock": "在庫僅少",
+        "no_stock": "在庫なし"
+      },
+      "discount_label": "保存 -",
+      "include_taxes": "税込",
+      "shipping_policy_html": "<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">配送料</a>は決済時に計算されます。"
     },
     "modal": {
       "label": "メディアギャラリー"
+    },
+    "facets": {
+      "apply": "応募する",
+      "clear": "クリア",
+      "clear_all": "すべて削除",
+      "from": "差出人",
+      "filter_and_sort": "フィルタと並べ替え",
+      "filter_by_label": "フィルター",
+      "filter_button": "フィルター",
+      "filters_selected": {
+        "one": "{{ count }} 選択中",
+        "other": "{{ count }} 選択中"
+      },
+      "filter_selected_accessibility": "{{ type }} ({{ count }}個のフィルターを選択済み)",
+      "show_more": "もっと見る",
+      "show_less": "折りたたむ",
+      "max_price": "最高価格は{{ price }}です",
+      "product_count": {
+        "one": "{{ product_count }} / {{ count }} 製品",
+        "other": "{{ count }}個の商品中{{ product_count }}個を表示"
+      },
+      "product_count_simple": {
+        "one": "{{ count }} 製品",
+        "other": "{{ count }} 製品"
+      },
+      "reset": "リセット",
+      "sort_button": "並び替え",
+      "sort_by_label": "並び替え：",
+      "to": "宛先",
+      "clear_filter": "フィルターを解除"
     }
   },
   "templates": {
@@ -197,7 +285,11 @@
       "title": "検索結果",
       "page": "ページ",
       "products": "商品管理",
-      "search_for": "「{{ terms }}」を検索"
+      "search_for": "「{{ terms }}」を検索",
+      "results_with_count_and_term": {
+        "one": "{{ count }}件の結果が「{{ terms }}」で見つかりました",
+        "other": "「{{ terms }}」の検索結果{{ count }}件"
+      }
     },
     "cart": {
       "cart": "カート"
@@ -319,7 +411,19 @@
         "lh_f635tz_cart": "カートに入れる",
         "lh_h7oza_more": "もっと見る",
         "home": "ホーム",
-        "lh_2spkq0_text": "フィルター"
+        "lh_2spkq0_text": "フィルター",
+        "lh_pcvexl_title": "並べ替え",
+        "lh_pcvexk_title": "色で絞り込む",
+        "lh_pcvexj_title": "サイズで絞り込む",
+        "lh_pcvexi_title": "商品タグ",
+        "lh_u4i8zz_text": "すべてのフィルターをリセット",
+        "lh_sjlit0_unavai": "利用不可",
+        "lh_sjlit0_soldout": "完売",
+        "lh_sjlit0_sale": "セール",
+        "lh_sjlit0_new": "新着",
+        "lh_sjlit0_limited": "限定版",
+        "wishlist": "ほしい物リスト",
+        "lh_txhi7h_view": "クイックビュー"
       }
     },
     "omnise-38608bbeadcb5f2adab85773": {
@@ -388,6 +492,124 @@
       "play_slideshow": "スライドショーを開始",
       "carousel": "カルーセル",
       "slide": "スライド"
+    },
+    "layouthub-68e08b05b7041cf5b50322d2": {
+      "FmIANMRtDJ": {
+        "lh_3m58tf_item": "会社概要",
+        "lh_3vivvo_item": "物語",
+        "lh_44wixx_item": "特典",
+        "lh_4ea606_item": "サービス"
+      },
+      "zrRXjPMteS": {
+        "lh_f5dibt_top": "竹製歯ブラシ",
+        "lh_a168_title": "環境に優しいオーラルケア",
+        "lh_a168_desc_html": "環境、地球、そして海を共に守りましょう！<!--lh-live-editor-->",
+        "lh_8huk_link": "今すぐ購入"
+      },
+      "rzOTmkaByX": {
+        "lh_a168_top": "物語",
+        "lh_a168_title": "プラスチックごみが世界を破壊している",
+        "lh_a168_desc": "ブラシの寿命はわずか2～3ヶ月だとご存じですか？その寿命では、毎年4～6本のプラスチック製ブラシが環境中に排出されることになります。環境に極めて悪影響を及ぼします。"
+      },
+      "lIdgMAo6uR": {
+        "lh_a168_top": "機能",
+        "lh_hifzh_title": "最高のオーラルケア",
+        "lh_hpo2th_title": "環境に配慮した包装",
+        "lh_hpo2th_des_html": "LayoutHubは、便利なページビルダーです。<!--lh-live-editor-->",
+        "lh_hpo2ti_title": "竹製ハンドル",
+        "lh_hpo2ti_des_html": "LayoutHubは、便利なページビルダーです。<!--lh-live-editor-->",
+        "lh_hpo2tj_title": "BPAフリーのナイロン製ブラシ毛",
+        "lh_hpo2tj_des_html": "LayoutHubは、便利なページビルダーです。<!--lh-live-editor-->",
+        "lh_hpo2tk_title": "天然の抗菌性",
+        "lh_hpo2tk_des_html": "LayoutHubは、便利なページビルダーです。<!--lh-live-editor-->",
+        "lh_8huk_link": "今すぐ購入"
+      },
+      "iqxzrIYVsy": {
+        "lh_a168_title": "品質保証医師証明書",
+        "lh_a168_desc_html": "LayoutHubは、あらかじめデザインされたレイアウトやブロックのライブラリを使用して、あらゆる種類のページタイプでオンラインストアを素早く構築できる、簡単に使えるページビルダーです。<!--lh-live-editor-->",
+        "lh_92xv_sign": "画像",
+        "lh_a168_name": "コートニー・ヘンリー氏",
+        "lh_a168_pos": "ディレクターX病院"
+      },
+      "0lYeXWsS7d": {
+        "lh_f5dibt_top": "最高の特典",
+        "lh_a168_title": "お客様へのメリット",
+        "lh_hpo2th_title": "ミニマリスト",
+        "lh_hpo2th_des_html": "LayoutHubは、加盟店がオンラインストアを素早く構築できる、簡単ページビルダーです。<!--lh-live-editor-->",
+        "lh_hpo2ti_title": "無毒",
+        "lh_hpo2ti_des_html": "LayoutHubは、加盟店がオンラインストアを素早く構築できる、簡単なページビルダーです。<!--lh-live-editor-->",
+        "lh_hpo2tj_title": "環境保護",
+        "lh_hpo2tj_des_html": "LayoutHubは、加盟店がオンラインストアを素早く構築できる、簡単なページビルダーです。<!--lh-live-editor-->"
+      },
+      "V7xkyeI5Bg": {
+        "lh_f5dibt_top": "今週だけ！",
+        "lh_a168_title_html": "1点ご購入で<br>1点プレゼント",
+        "lh_8huk_link": "今すぐ購入",
+        "lh_a168_desc_html": "お急ぎください！残り20点のみ。<!--lh-live-editor-->"
+      },
+      "uojc807Z5v": {
+        "lh_sjlit0_soldout": "売り切れ",
+        "lh_sjlit0_new": "新規",
+        "lh_a168_pro": "1個買うともう1個",
+        "wishlist": "ほしい物リスト",
+        "lh_txhi7h_view": "クイックビュー",
+        "lh_f635tz_cart": "カートに入れる",
+        "lh_h7oza_more": "もっと読む",
+        "lh_a168_top": "色を選択してください",
+        "lh_a168_title": "あなたのお気に入りの色は何ですか？"
+      },
+      "7kPTXZuKO6": {
+        "lh_hpo2th_txt1": "送料無料",
+        "lh_hpo2th_txt2": "全注文対象",
+        "lh_hpo2ti_txt1": "24時間年中無休のサポート",
+        "lh_hpo2ti_txt2": "必要なときにサポートを受ける",
+        "lh_hpo2tj_txt1": "丁寧な梱包",
+        "lh_hpo2tj_txt2": "品質保証"
+      },
+      "ONnHqvPMQX": {
+        "lh_f5dibt_top": "よくある質問",
+        "lh_a168_title": "何かご質問はございますか？",
+        "lh_5r8yyn_title": "なぜ素材として竹を選ぶのですか？",
+        "lh_ku5mxb_desc_html": "竹は地球上で最も早く成長する植物です。天然の抗菌物質を含んでいるため、栽培中に肥料や農薬を使用する必要はありません。当社の竹は完全オーガニックかつ天然のものです<!--lh-live-editor-->",
+        "lh_anmdz4_title": "これは本物のUnoですか？また、Unoはアイアンを発送していますか？",
+        "lh_ku5mxa_desc_html": "親になるということは、私たちに歴史を実感させ、人生について発見した素晴らしいことを次の世代に伝えたいという、心の奥底からの願いを抱かせる何かがあるのです。そしてその一部には、子どもたちに科学への、学びへの愛を育みたいという願いがあります。<!--lh-live-editor-->",
+        "lh_r2hqwv_title": "Uno IronとUno Pro、そしてDemo Tyme Proの違いは何ですか？",
+        "lh_ku5mx9_desc_html": "親になるということは、私たちに歴史を実感させ、人生について発見した素晴らしいことを次の世代に伝えたいという、心の奥底からの願いを抱かせる何かがあるのです。そしてその一部には、子どもたちに科学への、学びへの愛を育みたいという願いがあります。<!--lh-live-editor-->",
+        "lh_rjqy4i_title": "Amazon上の他の販売者では同じ商品が4倍安く売られているのに、なぜこの商品のほうが4倍も高いのですか？",
+        "lh_ku5mx8_desc_html": "親になるということは、私たちに歴史を実感させ、人生について発見した素晴らしいことを次の世代に伝えたいという、心の奥底からの願いを抱かせる何かがあるのです。そしてその一部には、子どもたちに科学や学びへの情熱を育みたいという願いもあります。<!--lh-live-editor-->"
+      },
+      "bVA0YjE3Qd": {
+        "lh_a168_title": "今週だけ！",
+        "lh_a168_desc": "お急ぎください！残り20点のみ。",
+        "btn": "今すぐ購入"
+      },
+      "gsnqESZ65p": {
+        "lh_3m58tf_item": "会社概要",
+        "lh_3vivvo_item": "機能",
+        "lh_44wixx_item": "料金",
+        "lh_4ea606_item": "採用情報",
+        "lh_4nnt2f_item": "助けて",
+        "lh_4x1g4o_item": "プライバシーポリシー",
+        "lh_a168_bottom": "© 2020, Greenliving.com"
+      }
+    },
+    "layouthub-98d64cf6893729b5e51c4bf3": {
+      "Yt3mTFnMIS": {
+        "lh_pcvexl_title": "並べ替え",
+        "lh_u4i8zz_text": "すべてのフィルターをリセット",
+        "lh_sjlit0_unavai": "利用不可",
+        "lh_sjlit0_soldout": "完売",
+        "lh_sjlit0_sale": "セール",
+        "lh_sjlit0_new": "新着",
+        "lh_sjlit0_limited": "限定版",
+        "wishlist": "ほしい物リスト",
+        "lh_txhi7h_view": "クイックビュー",
+        "lh_txhi7h_shop": "クイックショップ",
+        "lh_f635tz_cart": "カートに入れる",
+        "lh_h7oza_more": "もっと見る",
+        "home": "ホーム",
+        "lh_2spkq0_text": "フィルター"
+      }
     }
   },
   "localization": {
@@ -401,7 +623,8 @@
       "title": "アカウント",
       "details": "アカウントの詳細",
       "view_addresses": "住所を確認",
-      "return": "アカウントの詳細に戻る"
+      "return": "アカウントの詳細に戻る",
+      "welcome": "こんにちは、{{ customer_name }}様。ダッシュボードへようこそ！"
     },
     "account_fallback": "アカウント",
     "activate_account": {
@@ -447,7 +670,8 @@
       "password": "パスワード",
       "title": "ログイン",
       "sign_in": "ログイン",
-      "submit": "送信"
+      "submit": "送信",
+      "return_to_store": "ストアへ戻る"
     },
     "orders": {
       "title": "注文履歴",
@@ -502,7 +726,8 @@
       "tracking_company": "配送業者",
       "tracking_number": "追跡番号",
       "subtotal": "小計"
-    }
+    },
+    "dashboard": "ダッシュボード"
   },
   "gift_cards": {
     "issued": {
