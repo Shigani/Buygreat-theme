@@ -46,7 +46,12 @@
       "previous": "前のページ"
     },
     "search": {
-      "search": "検索"
+      "search": "検索",
+      "no_results_html": "「{{ terms }}」の検索では、結果が得られませんでした。",
+      "results_for_html": "「{{ terms }}」の検索結果:",
+      "title": "当サイトで商品を検索する",
+      "placeholder": "ストアを検索",
+      "submit": "検索"
     },
     "cart": {
       "view": "カートを見る ({{ count }})",
@@ -58,6 +63,26 @@
       "share_url": "リンク",
       "success_message": "リンクがクリップボードにコピーされました",
       "close": "共有を閉じる"
+    },
+    "back_to_home_label": "ホーム",
+    "advance_search": {
+      "field_label_1": "1を選択",
+      "field_label_2": "2を選択",
+      "field_label_3": "3つ選択",
+      "field_label_4": "4を選択"
+    },
+    "shipping_calculator": {
+      "button_title": "配送",
+      "popup_title": "配送料を見積もる",
+      "calculate_button": "計算する",
+      "cancel_button": "キャンセル",
+      "address_first_label": "私たちは見つけました",
+      "address_second_label": "ご住所の配送料金",
+      "country_label": "国を選択してください",
+      "wrong_message": "正しい情報を入力してください"
+    },
+    "add_cart_note": {
+      "button_title": "注意"
     }
   },
   "date_formats": {
@@ -223,7 +248,8 @@
       "login": {
         "title": "アカウントをお持ちですか?",
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">ログイン</a>することで、チェックアウトがスピーディーに行えます。"
-      }
+      },
+      "remove": "削除"
     },
     "footer": {
       "payment": "決済方法",
@@ -239,7 +265,20 @@
       "view_all_label": "{{ collection_name }}コレクションの商品をすべて表示する"
     },
     "collection_list": {
-      "view_all": "すべてを表示する"
+      "view_all": "すべてを表示する",
+      "items": "項目",
+      "default_title": "コレクションタイトル",
+      "shop_now": "今すぐ購入",
+      "descriptions": {
+        "home_and_living": "家具、収納用品＆日用品",
+        "appliances": "ノンフライヤー、ブレンダー＆キッチン必需品",
+        "electronics": "テックアクセサリー、オーディオ＆日常電化製品",
+        "furniture": "家庭用・オフィス用・実用家具",
+        "sports_and_fitness": "ホームジム器具＆フィットネスアクセサリー",
+        "baby_and_kids": "おもちゃ、子ども用品、日用品",
+        "outdoor": "アウトドアアクセサリー＆便利なアウトドア用品",
+        "auto_accessories": "車に便利なアイテム"
+      }
     },
     "collection_template": {
       "title": "コレクション",
@@ -268,10 +307,87 @@
       "product_count_simple": {
         "one": "{{ count }}個の商品",
         "other": "{{ count }}個の商品"
-      }
+      },
+      "divider": "価格除算"
     },
     "video": {
       "load_video": "動画を読み込む: {{ description }}"
+    },
+    "layouthub-ec4905bc73a4a9e97cbc21df": {
+      "Yt3mTFnMIS": {
+        "lh_txhi7h_shop": "クイックショップ",
+        "lh_f635tz_cart": "カートに入れる",
+        "lh_h7oza_more": "もっと見る",
+        "home": "ホーム",
+        "lh_2spkq0_text": "フィルター"
+      }
+    },
+    "omnise-38608bbeadcb5f2adab85773": {
+      "omnise_qps6jf": "/ 仕事復帰、気分は上向き /",
+      "omnise_4r1vk4": "仕事中の体をサポート",
+      "omnise_dxsp11": "毎日の快適さを追求したデザイン",
+      "omnise_q0f87b": "圧迫感や複雑さはありません。より良い姿勢と、より深いリラックスをサポートします。",
+      "omnise_funkjk": "リセットを始めよう",
+      "omnise_l0weah": "/ 日常生活 /",
+      "omnise_8s1a2a": "体が働きすぎていると感じるとき",
+      "omnise_mof2qm": "長時間の着席、絶え間ない画面視聴、そして日々のストレスによって、体は硬くなり、バランスが崩れていると感じることがよくあります。",
+      "omnise_8oro6r": "極端な解決策は必要ありません。\n時には、体が優しくサポートされるだけでいいのです。",
+      "omnise_8slsaw": "/ 解決策 /",
+      "omnise_40734n": "仕事の毎日にフィットする快適さ",
+      "omnise_h3vqzb": "Posturifyは、自分のペースでリラックスし、姿勢を整え、回復をサポートするために設計された、使いやすいセルフケア製品を揃えています。",
+      "omnise_g4h71m": "背面整列",
+      "omnise_9znd40": "よりまっすぐで自然な姿勢を促します。",
+      "omnise_ennr1u": "コアサポート",
+      "omnise_71xrwh": "日常使いに最適な、安定した快適なサポート。",
+      "omnise_ma7r1g": "/ 比較 /",
+      "omnise_e6eqvg": "違いに注目してください",
+      "omnise_88s6pw": "小さくても継続的なサポートは、体の感覚や動きに大きな変化をもたらす可能性があります。",
+      "omnise_i8q4l7": "今すぐPosturifyを試してみよう",
+      "omnise_a1rd1a": "身体をリセットしよう",
+      "omnise_h01j0d": "毎日の緊張をほぐす",
+      "omnise_7810yx": "より良い姿勢をサポート",
+      "omnise_4zwo20": "より快適に眠る",
+      "omnise_2ctr": "オフ",
+      "omnise_1j2ql": "保存",
+      "omnise_c8vedz": "タイムセール",
+      "omnise_8efihi": "最大30%OFF、今夜終了！",
+      "omnise_19i0n": "日数",
+      "omnise_1k7d": "時間",
+      "omnise_1fekh": "分",
+      "omnise_1j59e": "秒",
+      "omnise_k6kjth": "数量",
+      "omnise_rpr4iy": "在庫は{stock}点のみです。",
+      "omnise_vk1mvw": "今すぐ購入",
+      "omnise_wbgpjo": "見出しを追加してください",
+      "omnise_dkgfh5": "EU内送料無料でお楽しみいただけます",
+      "omnise_mujqx6": "簡単返品手続き",
+      "omnise_cb3d3t": "30日以内なら簡単に返品・交換できます",
+      "omnise_hqldjy": "詳細",
+      "omnise_wxvqcn": "姿勢矯正器のメリット",
+      "omnise_1vu16x": "配送・返品について",
+      "omnise_uzhu4u": "安全で信頼できるお支払い手続き",
+      "omnise_6257po": "/ 結果 /",
+      "omnise_mtuqgz": "時間をかけた小さな変化",
+      "omnise_8cczzh": "「こんなにシンプルな製品で、体がこれほど楽になるなんて思いもしませんでした。」",
+      "omnise_36rdp6": "— エミリー・R",
+      "omnise_hdpv9n": "「難しく感じるかもしれないと心配していましたが、実際にはとても簡単に使えます。」",
+      "omnise_3eekju": "— ダニエル・M.",
+      "omnise_t10itz": "「無理にさせることなく、座り方や立ち方を自然に意識させてくれます。」",
+      "omnise_lkgg1v": "— サラ・L.",
+      "omnise_i4wpvu": "「普段、肩がこりやすいのですが、これを使うようになって、よりリラックスできるようになりました。」",
+      "omnise_2tq273": "— マイケル・T.",
+      "omnise_4vteyc": "毎日の仕事で、あなたの体をサポートします",
+      "omnise_6i28f4": "毎日の仕事のルーティンに自然に溶け込む、やさしいサポート。",
+      "omnise_nf4ple": "Posturifyを自宅に"
+    },
+    "slideshow": {
+      "load_slide": "スライドを読み込む",
+      "previous_slideshow": "前のスライド",
+      "next_slideshow": "次のスライドへ",
+      "pause_slideshow": "スライドショーを一時停止",
+      "play_slideshow": "スライドショーを開始",
+      "carousel": "カルーセル",
+      "slide": "スライド"
     }
   },
   "localization": {
