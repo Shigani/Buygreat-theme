@@ -788,5 +788,18 @@
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
     }
+  },
+  "collections": {
+    "filters": {
+      "shoe_size": "靴のサイズ",
+      "clothing_size": "服のサイズ",
+      "clear_shoe_size": "靴のサイズを明確に",
+      "clear_clothing_size": "衣料品サイズ",
+      "loading_options": "コレクションのバリエーションオプションを読み込み中…",
+      "loading_products": "一致する商品を読み込んでいます…",
+      "no_matching_products": "選択したバリエーションオプションに一致する商品はありません。",
+      "filtered_results_pages": "絞り込み結果ページ",
+      "results_summary": "{{ count }}点中{{ from }}～{{ to }}を表示"
+    }
   }
 }
