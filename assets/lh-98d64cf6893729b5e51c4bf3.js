@@ -91,7 +91,7 @@ var $this = $(this),
 	onClickTag();
 
 	// Dynamic Shopify variant-option filtering with URL persistence.
-	// URL format: ?variant_filter[shopify.shoe-size]=41&variant_filter[Size]=M
+	// Shoe-size URL key is language-independent: ?variant_filter[shopify.shoe-size]=41
 	var variantFilterPrefix = 'variant_filter[';
 	function getSelectedVariantOptions(){
 		var selected = {}, params = new URLSearchParams(window.location.search);
@@ -325,10 +325,12 @@ var $this = $(this),
     var html_backup = $collection_content.find('.lh-product-item').clone();
     var originalHtmlBackup = html_backup.clone();
     var originalPaginationHtml = $collection_page.find('.lh-text-pagination').html();
-    var $nativePagination = $collection_page.find('.lh-nav-pagination').first();
-    var $nativePaginationList = $nativePagination.find('.lh-pagination').first();
-    var originalNativePaginationHtml = $nativePaginationList.html();
-    var nativePaginationDisplay = $nativePagination.length ? $nativePagination[0].style.display : '';
+    // Layouthub renders Shopify's numbered pagination separately from the text counter.
+    // Keep a reference so it can be hidden during filtered results and restored on clear.
+    var $nativePagination = $collection_page.find('.lh-main-collection > .lh-row > .lh-col-md-12').filter(function(){
+      return $(this).find('.pagination').length > 0 && $(this).find('.lh-text-pagination').length === 0;
+    });
+    var nativePaginationDisplay = $nativePagination.map(function(){ return this.style.display; }).get();
     var filteredProductCards = null;
     var filteredPageSize = 0;
     var filteredRequestToken = 0;
@@ -436,33 +438,18 @@ var $this = $(this),
       return String(value == null ? '' : value).trim().replace(/(\d),(\d)/g, '$1.$2').toLowerCase();
     }
     function getCollectionVariantOptionValue(variant, option){
-      if(variant && variant[option] !== undefined) return variant[option];
-      var wanted = String(option).toLowerCase(), keys = Object.keys(variant || {});
+      if(!variant) return undefined;
+      // Stable Shopify category-metafield key: never fall back to translated display names.
+      if(option === 'shopify.shoe-size') return variant['shopify.shoe-size'];
+      if(variant[option] !== undefined) return variant[option];
+      var wanted = String(option).toLowerCase(), keys = Object.keys(variant);
       for(var i = 0; i < keys.length; i++){ if(keys[i].toLowerCase() === wanted) return variant[keys[i]]; }
       return undefined;
     }
 
     // Collection-wide variant results: fetch pages only after a variant filter is selected,
     // keep only matching product cards, and paginate those cards in the browser.
-    window.lhInvalidateVariantResults = function(){
-      filteredRequestToken++;
-      filteredProductCards = null;
-    };
-    window.lhResetVariantFilteredCollection = function(){
-      filteredRequestToken++;
-      filteredProductCards = null;
-      $collection_page.find('.lh-variant-filter-loading-results').remove();
-      if($nativePagination.length){
-        $nativePagination[0].style.display = nativePaginationDisplay || '';
-        $nativePaginationList.html(originalNativePaginationHtml);
-      }
-      html_backup = originalHtmlBackup.clone();
-      initHTMLList();
-      $collection_page.find('.lh-text-pagination').first().html(originalPaginationHtml).show();
-      window.lhVariantRenderInProgress = true;
-      setTypeLayout(type_layout);
-      window.lhVariantRenderInProgress = false;
-    };
+    window.lhInvalidateVariantResults = function(){ filteredProductCards = null; };
     window.lhRenderVariantFilteredCollection = async function(selectedOptions){
       var selectedNames = Object.keys(selectedOptions || {});
       var $pagination = $collection_page.find('.lh-text-pagination').first();
@@ -474,14 +461,21 @@ var $this = $(this),
       var token = ++filteredRequestToken;
 
       if(!selectedNames.length){
-        window.lhResetVariantFilteredCollection();
+        $nativePagination.each(function(i){ this.style.display = nativePaginationDisplay[i] || ''; });
+        $collection_page.find('.lh-variant-filter-loading-results').remove();
+        filteredProductCards = null;
+        html_backup = originalHtmlBackup.clone();
+        initHTMLList();
+        $pagination.html(originalPaginationHtml).show();
+        window.lhVariantRenderInProgress = true;
+        setTypeLayout(type_layout);
+        window.lhVariantRenderInProgress = false;
         return;
       }
 
       // Hide Shopify's unfiltered page-number links; the filtered pager below
       // is based only on the number of matching product cards.
-      $nativePagination.show();
-      $nativePaginationList.empty();
+      $nativePagination.hide();
 
       if(!filteredProductCards){
         var cardsByPage = {};
@@ -559,46 +553,31 @@ var $this = $(this),
       setTypeLayout(type_layout);
       window.lhVariantRenderInProgress = false;
       if(!resultCount){
-        $collection_content.html('<div class="lh-variant-filter-empty" role="status" aria-live="polite"><p>No products match the selected size filters.</p><button type="button" class="lh-clear-all-variant-filters">Clear all filters</button></div>');
+        $collection_content.html('<div class="lh-variant-filter-empty" style="width:100%;text-align:center;padding:24px 12px;">No products match the selected variant options.</div>');
       }
 
       var from = resultCount ? startIndex + 1 : 0;
       var to = Math.min(startIndex + filteredPageSize, resultCount);
-      $pagination.html('<span>Showing ' + from + '–' + to + ' of ' + resultCount + ' products</span>').show();
+      var paginationHtml = '<span>Showing ' + from + '–' + to + ' of ' + resultCount + ' products</span>';
       if(resultPages > 1){
-        var pageLinks = '';
+        paginationHtml += '<nav class="lh-variant-results-pagination" aria-label="Filtered results pages"><ul class="pagination">';
         for(var n = 1; n <= resultPages; n++){
-          if(n === pageToShow){
-            pageLinks += '<span class="page current">' + n + '</span>';
-          }else{
-            pageLinks += '<span class="page"><a href="#" data-variant-page="' + n + '">' + n + '</a></span>';
-          }
+          paginationHtml += '<li class="' + (n === pageToShow ? 'active' : '') + '"><a href="#" data-variant-page="' + n + '">' + n + '</a></li>';
         }
-        $nativePaginationList.html(pageLinks);
-        $nativePagination.show();
-      }else{
-        $nativePaginationList.empty();
-        $nativePagination.hide();
+        paginationHtml += '</ul></nav>';
       }
-      $nativePaginationList.find('[data-variant-page]').off('click').on('click', async function(e){
+      $pagination.html(paginationHtml).show();
+      $pagination.find('[data-variant-page]').off('click').on('click', function(e){
         e.preventDefault();
         var nextPage = parseInt($(this).attr('data-variant-page'), 10) || 1;
         var nextUrl = new URL(window.location.href);
-        nextUrl.searchParams.delete('page');
         nextUrl.searchParams.set('variant_page', nextPage);
         history.pushState({}, '', nextUrl.pathname + '?' + nextUrl.searchParams.toString() + nextUrl.hash);
-        await window.lhRenderVariantFilteredCollection(selectedOptions);
-        var resultsStart = $collection_page.find('.lh-active-filter').first()[0] || $collection_content[0];
-        if(resultsStart){
-          var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          var top = resultsStart.getBoundingClientRect().top + window.pageYOffset - 24;
-          window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-        }
+        window.lhRenderVariantFilteredCollection(selectedOptions);
       });
     };
 
     function initHTMLList(){
-      html_list = '';
       html_backup.each(function(){
         var $entry = $(this).clone();
         $entry.removeClass('lh-col-md-3').addClass('lh-col-md-12');
