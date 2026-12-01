@@ -1541,68 +1541,59 @@ section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-filter-content:hov
 	}
 }
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-dynamic-variant-filter .lh-one-size{
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(0, 0, 0, 0.12);
+	 margin-top: 14px;
+	 padding-top: 14px;
+	 border-top: 1px solid rgba(0, 0, 0, 0.12); 
 }
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-active-filter ul{
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 0;
+	 display: flex;
+	 align-items: center;
+	 flex-wrap: wrap;
+	 gap: 8px;
+	 padding: 0px; 
 }
-
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-active-filter .lh-active-variant-filter, section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-active-filter .lh-clear-all-variant-filters-item{
-    margin: 0;
+	 margin: 0px; 
 }
-
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-active-variant-remove{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 7px 12px;
-    border: 1px solid rgba(0, 0, 0, 0.18);
-    border-radius: 999px;
-    background: rgb(255, 255, 255);
-    color: rgb(32, 32, 32);
-    font: inherit;
-    cursor: pointer;
+	 display: inline-flex;
+	 align-items: center;
+	 gap: 8px;
+	 min-height: 36px;
+	 padding: 7px 12px;
+	 border: 1px solid rgba(0, 0, 0, 0.18);
+	 border-radius: 999px;
+	 background: rgb(255, 255, 255);
+	 color: rgb(32, 32, 32);
+	 font: inherit;
+	 cursor: pointer; 
 }
-
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-active-variant-remove:hover, section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-active-variant-remove:focus-visible{
-    border-color: rgb(32, 32, 32);
+	 border-color: rgb(32, 32, 32); 
 }
-
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-active-filter-remove-icon{
-    font-size: calc(var(--lh-font-size) * 1.13);
-    line-height: 1;
+	 font-size: calc(var(--lh-font-size) * 1.13);
+	 line-height: 1; 
 }
-
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-clear-all-variant-filters{
-    border: 0;
-    padding: 7px 4px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-decoration: underline;
-    cursor: pointer;
+	 border: 0px;
+	 padding: 7px 4px;
+	 background: transparent;
+	 color: inherit;
+	 font: inherit;
+	 text-decoration: underline;
+	 cursor: pointer; 
 }
-
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-variant-filter-empty{
-    width: 100%;
-    padding: 32px 16px;
-    text-align: center;
+	 width: 100%;
+	 padding: 32px 16px;
+	 text-align: center; 
 }
-
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-variant-filter-empty p{
-    margin: 0 0 12px;
+	 margin: 0px 0px 12px; 
 }
-
 section[data-section-id="Yt3mTFnMIS"] .lh-collection-page .lh-variant-filter-empty .lh-clear-all-variant-filters{
-    padding: 10px 18px;
-    border: 1px solid currentColor;
-    text-decoration: none;
-}
-section[data-section-id="Yt3mTFnMIS"]{padding-top: 80px;padding-bottom: 80px;background: #fff}@media screen and (max-width: 991px) and (min-width: 768px) {section[data-section-id="Yt3mTFnMIS"]{padding-top: 80px;padding-bottom: 80px;}}@media screen and (max-width: 767px) {section[data-section-id="Yt3mTFnMIS"]{padding-top: 80px;padding-bottom: 80px;}}section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_sale"]:not([data-lhi-child="a"]), section[data-section-id="Yt3mTFnMIS"] [data-hub-attr-label_sale], section[data-section-id="Yt3mTFnMIS"] [data-estyle="label_sale"]:not([data-lhi]),section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_sale"][data-lhi-child="a"] a {font-size: calc(var(--lh-font-size) * 0.7) !important;background: #000000 !important;}section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_limited"]:not([data-lhi-child="a"]), section[data-section-id="Yt3mTFnMIS"] [data-hub-attr-label_limited], section[data-section-id="Yt3mTFnMIS"] [data-estyle="label_limited"]:not([data-lhi]),section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_limited"][data-lhi-child="a"] a {color: #ffffff !important;background: #000000 !important;font-weight: bold !important;font-style: normal !important;}@media screen and (max-width: 767px) {section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_limited"]:not([data-lhi-child="a"]), section[data-section-id="Yt3mTFnMIS"] [data-hub-attr-label_limited], section[data-section-id="Yt3mTFnMIS"] [data-estyle="label_limited"]:not([data-lhi]),section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_limited"][data-lhi-child="a"] a {font-size: calc(var(--lh-font-size) * 0.5) !important;line-height: calc(var(--lh-font-size) * 0) !important;letter-spacing: 1.5px !important;}}
+	 padding: 10px 18px;
+	 border: 1px solid;
+	 text-decoration: none; 
+}section[data-section-id="Yt3mTFnMIS"]{padding-top: 80px;padding-bottom: 80px;background: #fff}@media screen and (max-width: 991px) and (min-width: 768px) {section[data-section-id="Yt3mTFnMIS"]{padding-top: 80px;padding-bottom: 80px;}}@media screen and (max-width: 767px) {section[data-section-id="Yt3mTFnMIS"]{padding-top: 80px;padding-bottom: 80px;}}section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_sale"]:not([data-lhi-child="a"]), section[data-section-id="Yt3mTFnMIS"] [data-hub-attr-label_sale], section[data-section-id="Yt3mTFnMIS"] [data-estyle="label_sale"]:not([data-lhi]),section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_sale"][data-lhi-child="a"] a {font-size: calc(var(--lh-font-size) * 0.7) !important;background: #000000 !important;}section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_limited"]:not([data-lhi-child="a"]), section[data-section-id="Yt3mTFnMIS"] [data-hub-attr-label_limited], section[data-section-id="Yt3mTFnMIS"] [data-estyle="label_limited"]:not([data-lhi]),section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_limited"][data-lhi-child="a"] a {color: #ffffff !important;background: #000000 !important;font-weight: bold !important;font-style: normal !important;}@media screen and (max-width: 767px) {section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_limited"]:not([data-lhi-child="a"]), section[data-section-id="Yt3mTFnMIS"] [data-hub-attr-label_limited], section[data-section-id="Yt3mTFnMIS"] [data-estyle="label_limited"]:not([data-lhi]),section[data-section-id="Yt3mTFnMIS"] [data-lhi="label_limited"][data-lhi-child="a"] a {font-size: calc(var(--lh-font-size) * 0.5) !important;line-height: calc(var(--lh-font-size) * 0) !important;letter-spacing: 1.5px !important;}}

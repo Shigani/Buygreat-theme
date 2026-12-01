@@ -91,7 +91,7 @@ var $this = $(this),
 	onClickTag();
 
 	// Dynamic Shopify variant-option filtering with URL persistence.
-	// URL format: ?variant_filter[Shoe%20size]=EU%2042&variant_filter[Color]=Black
+	// URL format: ?variant_filter[shopify.shoe-size]=41&variant_filter[Size]=M
 	var variantFilterPrefix = 'variant_filter[';
 	function getSelectedVariantOptions(){
 		var selected = {}, params = new URLSearchParams(window.location.search);
@@ -137,8 +137,8 @@ var $this = $(this),
 		var $row = $dom.find('.lh-filter-content > .lh-row').first();
 		if(!$row.length) return;
 		$row.find('.lh-dynamic-variant-filter').remove();
-		var optionNames = ['Shoe size', 'Size'];
-		var options = { 'Shoe size': { values: [], keys: {} }, 'Size': { values: [], keys: {} } };
+		var optionNames = ['shopify.shoe-size', 'Size'];
+		var options = { 'shopify.shoe-size': { values: [], keys: {} }, 'Size': { values: [], keys: {} } };
 		(allVariantCombinations || []).forEach(function(variant){
 			if(!variant || variant.available !== true) return;
 			optionNames.forEach(function(option){
@@ -157,15 +157,12 @@ var $this = $(this),
 			? new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 			: null;
 		function compareValues(a, b, clothing){
-			var normalizedA = normalizeSizeValue(a), normalizedB = normalizeSizeValue(b);
-			if(normalizedA === 'one size') return normalizedB === 'one size' ? 0 : 1;
-			if(normalizedB === 'one size') return -1;
-			var an = Number(normalizedA), bn = Number(normalizedB);
+			var an = Number(normalizeSizeValue(a)), bn = Number(normalizeSizeValue(b));
 			var aNumeric = normalizeSizeValue(a) !== '' && isFinite(an), bNumeric = normalizeSizeValue(b) !== '' && isFinite(bn);
 			if(aNumeric && bNumeric) return an - bn;
 			if(aNumeric !== bNumeric) return aNumeric ? -1 : 1;
 			if(clothing){
-				var order = ['xxs','xs','s','m','l','xl','xxl','xxxl'];
+				var order = ['xxs','xs','s','m','l','xl','xxl'];
 				var ai = order.indexOf(normalizeSizeValue(a)), bi = order.indexOf(normalizeSizeValue(b));
 				if(ai !== -1 || bi !== -1){
 					if(ai === -1) return 1;
@@ -186,9 +183,7 @@ var $this = $(this),
 			var $list = $('<ul class="lh-block-filter-tags lh-filter-block-content"></ul>');
 			values.forEach(function(value){
 				var $link = $('<a href="#" class="lh-variant-filter-option"></a>').attr('data-option', option).attr('data-value', value).text(value);
-				var $item = $('<li class="lh-item-filter"></li>');
-				if(normalizeSizeValue(value) === 'one size') $item.addClass('lh-one-size');
-				$list.append($item.append($link));
+				$list.append($('<li class="lh-item-filter"></li>').append($link));
 			});
 			$block.append($list);
 			$block.append($('<a href="#" class="lh-variant-filter-clear" style="display:none;"></a>').attr('data-option', option).text('Clear ' + heading));
@@ -199,7 +194,6 @@ var $this = $(this),
 	function syncVariantFilterUrl(option){
 		var url = new URL(window.location.href), params = url.searchParams;
 		params.delete('variant_page');
-		params.delete('page');
 		var key = variantFilterPrefix + option + ']';
 		params.delete(key);
 		$dom.find('.lh-variant-filter-option').filter(function(){
@@ -214,74 +208,9 @@ var $this = $(this),
 		var selected = getSelectedVariantOptions();
 		$dom.find('.lh-variant-filter-option').each(function(){
 			var option = String($(this).attr('data-option') || ''),
-				value = normalizeSizeValue($(this).attr('data-value') || ''),
-				isActive = !!(selected[option] && selected[option].indexOf(value) !== -1);
-			$(this).toggleClass('active', isActive).attr('aria-pressed', isActive ? 'true' : 'false');
+				value = normalizeSizeValue($(this).attr('data-value') || '');
+			$(this).toggleClass('active', !!(selected[option] && selected[option].indexOf(value) !== -1));
 		});
-		$dom.find('.lh-variant-filter-clear').each(function(){
-			var option = String($(this).attr('data-option') || '');
-			$(this).toggle(!!(selected[option] && selected[option].length));
-		});
-		renderActiveVariantFilters();
-	}
-
-	function renderActiveVariantFilters(){
-		var selected = getSelectedVariantOptions(),
-			$list = $dom.find('.lh-active-filter ul').first(),
-			hasVariantFilters = false;
-
-		if(!$list.length) return;
-
-		$list.find('.lh-active-variant-filter, .lh-clear-all-variant-filters-item').remove();
-
-		Object.keys(selected).forEach(function(option){
-			selected[option].forEach(function(value){
-				var $control = $dom.find('.lh-variant-filter-option').filter(function(){
-					return String($(this).attr('data-option') || '') === option &&
-						normalizeSizeValue($(this).attr('data-value') || '') === value;
-				}).first();
-				var displayValue = $control.length ? String($control.attr('data-value') || value) : value;
-				var $button = $('<button type="button" class="lh-active-variant-remove"></button>')
-					.attr('data-option', option)
-					.attr('data-value', value)
-					.attr('aria-label', 'Remove ' + option + ' ' + displayValue)
-					.append($('<span class="lh-active-filter-label"></span>').text(option + ': ' + displayValue))
-					.append($('<span class="lh-active-filter-remove-icon" aria-hidden="true">×</span>'));
-
-				$list.append($('<li class="lh-active-variant-filter"></li>').append($button));
-				hasVariantFilters = true;
-			});
-		});
-
-		if(hasVariantFilters){
-			$list.append(
-				$('<li class="lh-clear-all-variant-filters-item"></li>').append(
-					$('<button type="button" class="lh-clear-all-variant-filters">Clear all</button>')
-				)
-			);
-		}
-	}
-
-	function clearAllVariantFilters(){
-		var url = new URL(window.location.href);
-
-		Array.from(url.searchParams.keys()).forEach(function(key){
-			if(key.indexOf(variantFilterPrefix) === 0 && key.charAt(key.length - 1) === ']'){
-				url.searchParams.delete(key);
-			}
-		});
-
-		url.searchParams.delete('variant_page');
-		url.searchParams.delete('page');
-		history.replaceState({}, '', url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash);
-		$dom.find('.lh-variant-filter-option').removeClass('active').attr('aria-pressed', 'false');
-		restoreVariantFilterControls();
-		if(typeof window.lhResetVariantFilteredCollection === 'function'){
-			window.lhResetVariantFilteredCollection();
-		}else{
-			window.lhInvalidateVariantResults && window.lhInvalidateVariantResults();
-			applyVariantFilters();
-		}
 	}
 
 	function applyVariantFilters(){
@@ -311,7 +240,6 @@ var $this = $(this),
 		$(this).toggleClass('active');
 		window.lhInvalidateVariantResults && window.lhInvalidateVariantResults();
 		syncVariantFilterUrl(option);
-		restoreVariantFilterControls();
 		applyVariantFilters();
 	});
 
@@ -320,32 +248,10 @@ var $this = $(this),
 		var option = $(this).attr('data-option'),
 			url = new URL(window.location.href);
 		url.searchParams.delete(variantFilterPrefix + option + ']');
-		url.searchParams.delete('variant_page');
-		url.searchParams.delete('page');
 		history.replaceState({}, '', url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash);
 		$dom.find('.lh-variant-filter-option').filter(function(){ return $(this).attr('data-option') === option; }).removeClass('active');
 		window.lhInvalidateVariantResults && window.lhInvalidateVariantResults();
-		restoreVariantFilterControls();
 		applyVariantFilters();
-	});
-
-	$dom.on('click', '.lh-active-variant-remove', function(e){
-		e.preventDefault();
-		var option = String($(this).attr('data-option') || ''),
-			value = normalizeSizeValue($(this).attr('data-value') || '');
-		$dom.find('.lh-variant-filter-option').filter(function(){
-			return String($(this).attr('data-option') || '') === option &&
-				normalizeSizeValue($(this).attr('data-value') || '') === value;
-		}).removeClass('active').attr('aria-pressed', 'false');
-		window.lhInvalidateVariantResults && window.lhInvalidateVariantResults();
-		syncVariantFilterUrl(option);
-		restoreVariantFilterControls();
-		applyVariantFilters();
-	});
-
-	$dom.on('click', '.lh-clear-all-variant-filters', function(e){
-		e.preventDefault();
-		clearAllVariantFilters();
 	});
 
 	// Shopify's generated pagination links may omit custom query parameters. Copy
