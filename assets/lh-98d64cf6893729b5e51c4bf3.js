@@ -83,6 +83,239 @@ window.HUB.formatMoney = window.HUB.formatMoney || function(t, r) {
     }
     return i.replace(a, o)
 };;var cb  = function($) {
+var $this = $(this),
+	$dom  = $this.closest('.lh-collection-page');
+	$this.find('.lh-toggle-menu').on('click', function(){
+		$(this).closest('li').toggleClass('lh-show').find('>ul').slideToggle(200);
+	});
+	onClickTag();
+
+	// Dynamic Shopify variant-option filtering with URL persistence.
+	// Shoe-size URL key is language-independent: ?variant_filter[shopify.shoe-size]=41
+	var variantFilterPrefix = 'variant_filter[';
+	function getSelectedVariantOptions(){
+		var selected = {}, params = new URLSearchParams(window.location.search);
+		params.forEach(function(value, key){
+			if(key.indexOf(variantFilterPrefix) !== 0 || key.charAt(key.length - 1) !== ']') return;
+			var option = key.substring(variantFilterPrefix.length, key.length - 1);
+			if(!selected[option]) selected[option] = [];
+			selected[option].push(normalizeSizeValue(value));
+		});
+		return selected;
+	}
+
+	// Remove Layouthub/Shopify's separate availability facet. Stock status is
+	// used internally for matching variants, not exposed as its own filter.
+	function removeAvailabilityFilter(){
+		$dom.find('.lh-filter-content .lh-filter-block, .lh-filter-content .lh-dynamic-variant-filter').each(function(){
+			var $block = $(this);
+			var label = $.trim($block.find('.lh-component-title').first().text()).toLowerCase();
+			if(label === 'available' || label === 'availability') $block.remove();
+		});
+	}
+	removeAvailabilityFilter();
+
+	// Normalize decimal-comma shoe sizes so 41,5 and 41.5 share one filter value.
+	function normalizeSizeValue(value){
+		return String(value == null ? '' : value).trim().replace(/(\d),(\d)/g, '$1.$2').toLowerCase();
+	}
+
+	function displaySizeValue(value){
+		return String(value == null ? '' : value).trim().replace(/(\d),(\d)/g, '$1.$2');
+	}
+
+	function getVariantOptionValue(variant, option){
+		if(variant && variant[option] !== undefined) return variant[option];
+		var wanted = String(option).toLowerCase(), keys = Object.keys(variant || {});
+		for(var i = 0; i < keys.length; i++){ if(keys[i].toLowerCase() === wanted) return variant[keys[i]]; }
+		return undefined;
+	}
+
+	// Rebuild only the two requested variant filters from the complete collection.
+	// Available variants contribute selectable values; sold-out-only values stay hidden.
+	function rebuildVariantFilterOptions(allVariantCombinations){
+		var $row = $dom.find('.lh-filter-content > .lh-row').first();
+		if(!$row.length) return;
+		$row.find('.lh-dynamic-variant-filter').remove();
+		var optionNames = ['shopify.shoe-size', 'Size'];
+		var options = { 'shopify.shoe-size': { values: [], keys: {} }, 'Size': { values: [], keys: {} } };
+		(allVariantCombinations || []).forEach(function(variant){
+			if(!variant || variant.available !== true) return;
+			optionNames.forEach(function(option){
+				var rawValue = getVariantOptionValue(variant, option);
+				if(rawValue === undefined || rawValue === null) return;
+				var value = displaySizeValue(rawValue);
+				if(!value) return;
+				var key = normalizeSizeValue(value);
+				if(!options[option].keys[key]){
+					options[option].keys[key] = true;
+					options[option].values.push(value);
+				}
+			});
+		});
+		var naturalSort = typeof Intl !== 'undefined' && Intl.Collator
+			? new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
+			: null;
+		function compareValues(a, b, clothing){
+			var an = Number(normalizeSizeValue(a)), bn = Number(normalizeSizeValue(b));
+			var aNumeric = normalizeSizeValue(a) !== '' && isFinite(an), bNumeric = normalizeSizeValue(b) !== '' && isFinite(bn);
+			if(aNumeric && bNumeric) return an - bn;
+			if(aNumeric !== bNumeric) return aNumeric ? -1 : 1;
+			if(clothing){
+				var order = ['xxs','xs','s','m','l','xl','xxl'];
+				var ai = order.indexOf(normalizeSizeValue(a)), bi = order.indexOf(normalizeSizeValue(b));
+				if(ai !== -1 || bi !== -1){
+					if(ai === -1) return 1;
+					if(bi === -1) return -1;
+					return ai - bi;
+				}
+			}
+			return naturalSort ? naturalSort.compare(a, b) : a.localeCompare(b);
+		}
+		optionNames.forEach(function(option){
+			var values = options[option].values;
+			if(!values.length) return;
+			values.sort(function(a, b){ return compareValues(a, b, option === 'Size'); });
+			var heading = option === 'Size' ? 'Clothing Size' : 'Shoe size';
+			var $block = $('<div class="lh-filter-block active lh-block-filter-tags lh-col-md-3 lh-dynamic-variant-filter" data-multi-select="true"></div>');
+			$block.attr('data-variant-option', option);
+			$block.append($('<div class="title-wrapper"></div>').append($('<h3 class="lh-component-title"></h3>').text(heading)));
+			var $list = $('<ul class="lh-block-filter-tags lh-filter-block-content"></ul>');
+			values.forEach(function(value){
+				var $link = $('<a href="#" class="lh-variant-filter-option"></a>').attr('data-option', option).attr('data-value', value).text(value);
+				$list.append($('<li class="lh-item-filter"></li>').append($link));
+			});
+			$block.append($list);
+			$block.append($('<a href="#" class="lh-variant-filter-clear" style="display:none;"></a>').attr('data-option', option).text('Clear ' + heading));
+			$row.append($block);
+		});
+	}
+
+	function syncVariantFilterUrl(option){
+		var url = new URL(window.location.href), params = url.searchParams;
+		params.delete('variant_page');
+		var key = variantFilterPrefix + option + ']';
+		params.delete(key);
+		$dom.find('.lh-variant-filter-option').filter(function(){
+			return $(this).attr('data-option') === option && $(this).hasClass('active');
+		}).each(function(){
+			params.append(key, $(this).attr('data-value'));
+		});
+		history.replaceState({}, '', url.pathname + (params.toString() ? '?' + params.toString() : '') + url.hash);
+	}
+
+	function restoreVariantFilterControls(){
+		var selected = getSelectedVariantOptions();
+		$dom.find('.lh-variant-filter-option').each(function(){
+			var option = String($(this).attr('data-option') || ''),
+				value = normalizeSizeValue($(this).attr('data-value') || '');
+			$(this).toggleClass('active', !!(selected[option] && selected[option].indexOf(value) !== -1));
+		});
+	}
+
+	function applyVariantFilters(){
+		var selected = getSelectedVariantOptions(),
+			selectedOptions = Object.keys(selected);
+		if(typeof window.lhRenderVariantFilteredCollection === 'function'){
+			window.lhRenderVariantFilteredCollection(selected);
+			return;
+		}
+		// Fallback for layouts where the collection renderer has not initialized yet.
+		$dom.find('.lh-collection-items .lh-product-item').each(function(){
+			var combinations = [];
+			try { combinations = JSON.parse($(this).attr('data-variant-combinations') || '[]'); } catch(err) {}
+			var matches = !selectedOptions.length || combinations.some(function(variant){
+				return selectedOptions.every(function(option){
+					var value = getVariantOptionValue(variant, option);
+					return variant.available === true && value !== undefined && selected[option].indexOf(normalizeSizeValue(value)) !== -1;
+				});
+			});
+			$(this).toggle(matches);
+		});
+	}
+
+	$dom.on('click', '.lh-variant-filter-option', function(e){
+		e.preventDefault();
+		var option = String($(this).attr('data-option') || '');
+		$(this).toggleClass('active');
+		window.lhInvalidateVariantResults && window.lhInvalidateVariantResults();
+		syncVariantFilterUrl(option);
+		applyVariantFilters();
+	});
+
+	$dom.on('click', '.lh-variant-filter-clear', function(e){
+		e.preventDefault();
+		var option = $(this).attr('data-option'),
+			url = new URL(window.location.href);
+		url.searchParams.delete(variantFilterPrefix + option + ']');
+		history.replaceState({}, '', url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash);
+		$dom.find('.lh-variant-filter-option').filter(function(){ return $(this).attr('data-option') === option; }).removeClass('active');
+		window.lhInvalidateVariantResults && window.lhInvalidateVariantResults();
+		applyVariantFilters();
+	});
+
+	// Shopify's generated pagination links may omit custom query parameters. Copy
+	// the active variant selections onto the destination page URL before navigation.
+	$dom.on('click', '.pagination a, .lh-pagination a, [data-lhi="paginate"] a', function(){
+		var destination;
+		try { destination = new URL(this.href, window.location.href); } catch(err) { return; }
+		Array.from(destination.searchParams.keys()).forEach(function(key){
+			if(key.indexOf(variantFilterPrefix) === 0 && key.charAt(key.length - 1) === ']') destination.searchParams.delete(key);
+		});
+		var currentParams = new URLSearchParams(window.location.search);
+		currentParams.forEach(function(value, key){
+			if(key.indexOf(variantFilterPrefix) === 0 && key.charAt(key.length - 1) === ']') {
+				destination.searchParams.append(key, value);
+			}
+		});
+		this.href = destination.pathname + (destination.searchParams.toString() ? '?' + destination.searchParams.toString() : '') + destination.hash;
+	});
+
+	// The product grid dispatches this after it has fetched and merged every
+	// paginated collection page. Rebuild options using the complete product set.
+	$(document).on('lh:collection:all-loaded', function(event, allVariantCombinations){
+		rebuildVariantFilterOptions(allVariantCombinations);
+		removeAvailabilityFilter();
+		restoreVariantFilterControls();
+		applyVariantFilters();
+	});
+
+	// Restore selections on page load and browser back/forward navigation.
+	restoreVariantFilterControls();
+	applyVariantFilters();
+	window.addEventListener('popstate', function(){
+		restoreVariantFilterControls();
+		window.lhInvalidateVariantResults && window.lhInvalidateVariantResults();
+		applyVariantFilters();
+	});
+
+	// Re-apply after Layouthub rebuilds cards for grid/list view changes.
+	$(document).on('lh:collection:updated', function(){
+		if(window.lhVariantRenderInProgress) return;
+		removeAvailabilityFilter();
+		restoreVariantFilterControls();
+		// The collection renderer owns the filtered product grid; only restore controls here.
+	});
+
+	function onClickTag(){
+		var size_tags = parseInt($dom.find('.lh-filter-content').data('sizeTags')),
+				l_search  = window.location.search;
+		$dom.find('.lh-filter-content .lh-filter-block[data-multi-select="false"]').each(function(){
+			$(this).find('.lh-item-filter a:not(.active)').click(function(e){
+				var current     = $(this),
+						parent      = current.parent(),
+						tag_handle  = parent.data('handle'),
+						tag_active  = parent.siblings(':has(a.active)').find('a');
+				if(tag_active.length){
+					e.preventDefault();
+					var url = (size_tags < 2) ? tag_active[0].href.replace(l_search,'') + "/" : tag_active[0].href.replace(l_search,'');
+					if(!window.LAYOUTHUB_LIVE)
+					window.location = url + (size_tags >= 2 ? '+':'') + tag_handle + l_search;
+				}
+			});
+		});
+	}
+ };						cb.bind($('section[data-section-id="Yt3mTFnMIS"] include[data-name="filter"][data-id="2"]').get(0))(jQuery);;var cb  = function($) {
     var $this               = $(this),
         $collection_page    = $this.closest('.lh-collection-page'),
         $filter             = $this.find('.lh-filter-collection'),
@@ -101,12 +334,6 @@ window.HUB.formatMoney = window.HUB.formatMoney || function(t, r) {
     var filteredProductCards = null;
     var filteredPageSize = 0;
     var filteredRequestToken = 0;
-    // Translation strings are rendered by Shopify's Liquid t filter in filter.lh.
-    // English fallbacks keep the UI readable if a locale key has not been installed yet.
-    function getLHVariantTranslation(attribute, fallback){
-      var value = String($collection_page.find('.lh-filter-content').first().attr(attribute) || '').trim();
-      return !value || value.indexOf('translation missing:') === 0 ? fallback : value;
-    }
     var resizeImage = function(t, r) {
           try {
             if (t.indexOf('cdn.shopify.com') === -1)
@@ -174,7 +401,7 @@ window.HUB.formatMoney = window.HUB.formatMoney || function(t, r) {
 
       if(totalPages > 1){
         if($filterContent.length){
-          $status.text(getLHVariantTranslation('data-i18n-loading-options', 'Loading collection variant options…'));
+          $status.text('Loading collection variant options…');
           $filterContent.append($status);
         }
 
@@ -260,7 +487,7 @@ window.HUB.formatMoney = window.HUB.formatMoney || function(t, r) {
           if(!document.getElementById('lh-variant-filter-loading-style')){
             $('<style id="lh-variant-filter-loading-style">@keyframes lhVariantFilterSpin{to{transform:rotate(360deg)}}.lh-variant-filter-loading-results{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:9px 12px;margin:8px 0;font-size:12px;line-height:1.4;color:inherit;opacity:.8}.lh-variant-filter-loading-results .lh-loading-spinner{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:lhVariantFilterSpin .7s linear infinite;flex:0 0 12px}</style>').appendTo('head');
           }
-          $loading = $('<div class="lh-variant-filter-loading-results" role="status" aria-live="polite"><span class="lh-loading-spinner" aria-hidden="true"></span><span>' + getLHVariantTranslation('data-i18n-loading-products', 'Loading matching products…') + '</span></div>');
+          $loading = $('<div class="lh-variant-filter-loading-results" role="status" aria-live="polite"><span class="lh-loading-spinner" aria-hidden="true"></span><span>Loading matching products…</span></div>');
           $collection_content.before($loading);
         }
         for(var start = 0; start < pageNumbers.length; start += 4){
@@ -326,16 +553,14 @@ window.HUB.formatMoney = window.HUB.formatMoney || function(t, r) {
       setTypeLayout(type_layout);
       window.lhVariantRenderInProgress = false;
       if(!resultCount){
-        $collection_content.html('<div class="lh-variant-filter-empty" style="width:100%;text-align:center;padding:24px 12px;">' + getLHVariantTranslation('data-i18n-no-matches', 'No products match the selected variant options.') + '</div>');
+        $collection_content.html('<div class="lh-variant-filter-empty" style="width:100%;text-align:center;padding:24px 12px;">No products match the selected variant options.</div>');
       }
 
       var from = resultCount ? startIndex + 1 : 0;
       var to = Math.min(startIndex + filteredPageSize, resultCount);
-      var summaryTemplate = getLHVariantTranslation('data-i18n-results-summary', 'Showing __FROM__–__TO__ of __COUNT__ products');
-      var summaryText = summaryTemplate.replace('__FROM__', from).replace('__TO__', to).replace('__COUNT__', resultCount);
-      var paginationHtml = '<span>' + summaryText + '</span>';
+      var paginationHtml = '<span>Showing ' + from + '–' + to + ' of ' + resultCount + ' products</span>';
       if(resultPages > 1){
-        paginationHtml += '<nav class="lh-variant-results-pagination" aria-label="' + getLHVariantTranslation('data-i18n-filtered-pages', 'Filtered results pages') + '"><ul class="pagination">';
+        paginationHtml += '<nav class="lh-variant-results-pagination" aria-label="Filtered results pages"><ul class="pagination">';
         for(var n = 1; n <= resultPages; n++){
           paginationHtml += '<li class="' + (n === pageToShow ? 'active' : '') + '"><a href="#" data-variant-page="' + n + '">' + n + '</a></li>';
         }

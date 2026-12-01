@@ -76,7 +76,97 @@
   </div>
    
   <div class="lh-filter-collection" style="display:none">
-      <include data-name="filter" data-id="2"><font color="red">												Syntax error on file HUB/files/U2VwLS0yMDIw/NTk5NDQ1MzA1/shopify-third-release/pages/lIrXN42TyZa9B81G/collection//includes/filter.lh<br>												<pre>t is not defined</pre></font></include></div>
+      <include data-name="filter" data-id="2">  
+ <div class="lh-filter-content" data-size-tags="{{current_tags | size}}">
+	<div class="lh-row lh-align-start">
+		<div class="lh-filter-block active lh-block-sort  lh-col-md-3">
+											  
+												<div class="title-wrapper">
+													<h3 class="lh-component-title"  data-lhi="components[0]title" data-lh-lang data-lhis="components-title">{{ 'Yt3mTFnMIS.lh_pcvexl_title' | t }}</h3>
+											 	</div>
+												 
+												<div class="lh-filter-block-content">
+													<div class="shop-tools flex alin_center">
+										          <div class="shopify-ordering">
+																{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+																{% for option in collection.sort_options %}
+																	{%- if option.value == sort_by -%}
+																		{% assign sort_default = option.name %}
+																	{%- endif -%}
+																{% endfor %}
+																<ul class="cl-select_orderby">
+																	{% for option in collection.sort_options %}
+																	 <li data-value="{{ option.value }}" {%- if sort_by == option.value -%}class="active"{%- endif -%}>{{ option.name }}</li>
+																 {% endfor %}
+																</ul>
+										          </div>
+										      </div>
+												</div>
+										</div>
+				     
+				 
+
+                {%- comment -%}Shoe size uses a stable category-metafield identifier. Because Shoe size is the product's only variant option, its value is variant.option1; no translated option name is used as the key. Clothing Size retains the Size option name.{%- endcomment -%}
+                {% assign variant_filter_option_names = '|shopify.shoe-size|Size|' %}
+                {% assign variant_filter_option_list = variant_filter_option_names | split: '|' %}
+                {% for variant_filter_option_name in variant_filter_option_list %}
+                    {% unless variant_filter_option_name == blank %}
+                        {% assign filter_option_name_down = variant_filter_option_name | downcase | strip %}
+                        {% assign variant_filter_values = '|' %}
+                        {% for product in collection.products %}
+                            {% assign first_option_name_down = product.options_with_values.first.name | downcase | strip %}
+                            {% if variant_filter_option_name == 'shopify.shoe-size' and product.options.size == 1 and first_option_name_down != 'size' %}
+                                {% assign variant_option_index = 0 %}
+                                {% for variant in product.variants %}
+                                    {% if variant.available %}
+                                        {% assign variant_filter_value = variant.options[variant_option_index] | strip | replace: ',', '.' %}
+                                        {% assign variant_filter_value_key = variant_filter_value | downcase | prepend: '|' | append: '|' %}
+                                        {% unless variant_filter_value == blank or variant_filter_values contains variant_filter_value_key %}
+                                            {% assign variant_filter_values = variant_filter_values | append: variant_filter_value | append: '|' %}
+                                        {% endunless %}
+                                    {% endif %}
+                                {% endfor %}
+                            {% elsif variant_filter_option_name == 'Size' %}
+                                {% for product_option in product.options_with_values %}
+                                    {% assign product_option_name_down = product_option.name | downcase | strip %}
+                                    {% if product_option_name_down == 'size' %}
+                                        {% assign variant_option_index = forloop.index0 %}
+                                        {% for variant in product.variants %}
+                                            {% if variant.available %}
+                                                {% assign variant_filter_value = variant.options[variant_option_index] | strip | replace: ',', '.' %}
+                                                {% assign variant_filter_value_key = variant_filter_value | downcase | prepend: '|' | append: '|' %}
+                                                {% unless variant_filter_value == blank or variant_filter_values contains variant_filter_value_key %}
+                                                    {% assign variant_filter_values = variant_filter_values | append: variant_filter_value | append: '|' %}
+                                                {% endunless %}
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% endif %}
+                                {% endfor %}
+                            {% endif %}
+                        {% endfor %}
+                        {% assign variant_filter_value_list = variant_filter_values | split: '|' %}
+                        {% if variant_filter_values != '|' %}
+                            <div class="lh-filter-block active lh-block-filter-tags lh-col-md-3 lh-dynamic-variant-filter" data-variant-option="{{ variant_filter_option_name | escape }}" data-multi-select="true">
+                                <div class="title-wrapper">
+                                    <h3 class="lh-component-title">{% if filter_option_name_down == 'size' %}Clothing Size{% else %}Shoe size{% endif %}</h3>
+                                </div>
+                                <ul class="lh-block-filter-tags lh-filter-block-content">
+                                    {% for variant_filter_value in variant_filter_value_list %}
+                                        {% unless variant_filter_value == blank %}
+                                            <li class="lh-item-filter">
+                                                <a href="#" class="lh-variant-filter-option" data-option="{{ variant_filter_option_name | escape }}" data-value="{{ variant_filter_value | escape }}">{{ variant_filter_value | escape }}</a>
+                                            </li>
+                                        {% endunless %}
+                                    {% endfor %}
+                                </ul>
+                                <a href="#" class="lh-variant-filter-clear" data-option="{{ variant_filter_option_name | escape }}" style="display:none;">Clear {% if filter_option_name_down == 'size' %}Clothing Size{% else %}Shoe size{% endif %}</a>
+                            </div>
+                        {% endif %}
+                    {% endunless %}
+                {% endfor %}</div>
+</div>
+ 
+  </include></div>
    
 
   <div class="lh-active-filter">
