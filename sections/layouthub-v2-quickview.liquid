@@ -1,0 +1,14 @@
+{% if product.id %}
+  <div data-lh-quick-product data-handle="{{ product.handle | escape }}" data-title="{{ product.title | escape }}"
+    data-options="{{ product.options | json | escape }}"
+    data-selected="{{ product.selected_or_first_available_variant.id }}"
+    data-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 720 | escape }}{% endif %}">
+    {% for variant in product.variants %}
+      <span data-id="{{ variant.id }}" data-options="{{ variant.options | json | escape }}"
+        data-available="{{ variant.available }}" data-price="{{ variant.price | money_with_currency | strip_html | escape }}"
+        data-image="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 720 | escape }}{% endif %}"></span>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% schema %}{"name":"LayoutHub Quick View","settings":[]}{% endschema %}

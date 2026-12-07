@@ -1,0 +1,31 @@
+.lh-v2-product-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 20px;
+  overflow: auto;
+  border: 0;
+  border-radius: 12px;
+  color: #201f1e;
+  background: #fff;
+  font: 16px/1.4 system-ui, sans-serif;
+}
+.lh-v2-product-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.lh-v2-product-dialog[open], .lh-v2-product-dialog div, .lh-v2-product-dialog form {
+  display: grid;
+  gap: 20px;
+}
+.lh-v2-product-dialog > button { justify-self: end; }
+.lh-v2-product-dialog img { width: 100%; max-height: 28vh; object-fit: contain; }
+.lh-v2-product-dialog [hidden] { display: none; }
+.lh-v2-product-dialog h2, .lh-v2-product-dialog p, .lh-v2-product-dialog form { margin: 0; }
+.lh-v2-product-dialog h2 { font-size: 22px; line-height: 1.18; font-weight: 600; }
+.lh-v2-product-dialog fieldset { padding: 0; margin: 0; border: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.lh-v2-product-dialog p, .lh-v2-product-dialog legend { line-height: 1.125; }
+.lh-v2-product-dialog legend { margin-bottom: 8px; padding: 0; }
+.lh-v2-product-dialog button { font: inherit; color: inherit; background: white; border: 1px solid #aaa; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.lh-v2-product-dialog button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
+.lh-v2-product-dialog button:disabled { opacity: .55; cursor: default; }
+.lh-v2-product-dialog button[type="submit"] { background: #252525; color: white; }
+.lh-v2-product-dialog i { display: inline-block; width: 1em; height: 1em; margin-inline-end: .5em; border: 1px solid #999; border-radius: 50%; vertical-align: middle; }
