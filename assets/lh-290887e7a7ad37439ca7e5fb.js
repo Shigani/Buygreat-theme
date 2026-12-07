@@ -54,5 +54,5 @@ setTimeout(() => {
 }, 300);
 
 
-})(document.querySelector('section.lh-oyebgw'), 'live');
+})(document.querySelector('section.lh-ruaarv'), 'live');
 }catch(ex){console.error(ex)}
