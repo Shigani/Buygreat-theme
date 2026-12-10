@@ -48,7 +48,10 @@
     "search": {
       "search": "Tìm kiếm",
       "no_results_html": "Tìm kiếm của bạn cho \"{{ terms }}\" không mang lại bất kỳ kết quả nào.",
-      "results_for_html": "Kết quả tìm kiếm của bạn cho \"{{ terms }}\" như sau:"
+      "results_for_html": "Kết quả tìm kiếm của bạn cho \"{{ terms }}\" như sau:",
+      "title": "Tìm kiếm sản phẩm trên trang web của chúng tôi",
+      "placeholder": "Tìm kiếm cửa hàng của chúng tôi",
+      "submit": "Tìm kiếm"
     },
     "cart": {
       "view": "Xem giỏ hàng của tôi ({{ count }})",
@@ -59,9 +62,42 @@
       "share": "Chia sẻ",
       "share_url": "Liên kết",
       "success_message": "Đã sao chép liên kết vào bảng nhớ tạm",
-      "close": "Đóng cửa sổ chia sẻ"
+      "close": "Đóng cửa sổ chia sẻ",
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "pinterest": "Ghim nó lại",
+      "facebook_follow": "Theo dõi chúng tôi trên Facebook",
+      "twitter_follow": "Theo dõi chúng tôi trên Twitter",
+      "pinterest_follow": "Theo dõi chúng tôi trên Pinterest"
     },
-    "back_to_home_label": "Trang chủ"
+    "back_to_home_label": "Trang chủ",
+    "advance_search": {
+      "field_label_1": "Chọn 1",
+      "field_label_2": "Chọn 2",
+      "field_label_3": "Chọn 3",
+      "field_label_4": "Chọn 4"
+    },
+    "shipping_calculator": {
+      "button_title": "Vận chuyển",
+      "popup_title": "Ước tính phí vận chuyển",
+      "calculate_button": "Tính toán",
+      "cancel_button": "Hủy",
+      "address_first_label": "Chúng tôi tìm thấy",
+      "address_second_label": "mức phí vận chuyển đến địa chỉ của bạn",
+      "country_label": "Vui lòng chọn một quốc gia",
+      "wrong_message": "Vui lòng nhập thông tin chính xác"
+    },
+    "add_cart_note": {
+      "button_title": "Lưu ý",
+      "popup_title": "Thêm ghi chú cho người bán",
+      "save_button": "Lưu",
+      "cancel_title": "Hủy"
+    },
+    "slider": {
+      "of": "của",
+      "next_slide": "Vuốt sang phải",
+      "previous_slide": "Trượt sang trái"
+    }
   },
   "date_formats": {
     "month_year": "%B %Y"
@@ -88,7 +124,8 @@
     "of": "trên",
     "skip_to_product_info": "Chuyển đến thông tin sản phẩm",
     "total_reviews": "tổng số lượt đánh giá",
-    "star_reviews_info": "{{ rating_value }}/{{ rating_max }} sao"
+    "star_reviews_info": "{{ rating_value }}/{{ rating_max }} sao",
+    "skip_to_filter_info": "Bỏ qua đến thông tin bộ lọc"
   },
   "blogs": {
     "article": {
@@ -108,7 +145,9 @@
       "back_to_blog": "Quay lại blog",
       "share": "Chia sẻ bài viết này",
       "success": "Bạn đã gửi bình luận thành công! Xin cảm ơn!",
-      "success_moderated": "Bạn đã gửi bình luận thành công. Chúng tôi sẽ đăng bình luận sau chốc lát, khi blog của chúng tôi được kiểm duyệt."
+      "success_moderated": "Bạn đã gửi bình luận thành công. Chúng tôi sẽ đăng bình luận sau chốc lát, khi blog của chúng tôi được kiểm duyệt.",
+      "previous_blog": "Bài viết trước",
+      "next_blog": "Bài đăng tiếp theo"
     }
   },
   "onboarding": {
@@ -153,12 +192,83 @@
         "open_featured_media": "Mở phương tiện nổi bật trong dạng xem bộ sưu tập",
         "open_media": "Mở {{ index }} phương tiện trong dạng xem bộ sưu tập",
         "play_model": "Mở Trình xem 3D",
-        "play_video": "Phát video"
+        "play_video": "Phát video",
+        "gallery_viewer": "Trình xem thư viện ảnh",
+        "load_image": "Tải hình ảnh {{ index }} trong chế độ xem thư viện",
+        "load_model": "Tải mô hình 3D {{ index }} trong chế độ xem thư viện",
+        "load_video": "Phát video {{ index }} trong chế độ xem thư viện",
+        "image_available": "Hình ảnh {{ index }} hiện đã có trong chế độ xem thư viện"
       },
-      "view_full_details": "Xem toàn bộ chi tiết"
+      "view_full_details": "Xem toàn bộ chi tiết",
+      "select_options": "Chọn các tùy chọn",
+      "quick_view_close": "Đóng xem nhanh",
+      "new_badge": "MỚI",
+      "countdown_timer": {
+        "days": "Ngày",
+        "hours": "Giờ",
+        "minutes": "Tối thiểu",
+        "seconds": "Giây"
+      },
+      "back_in_stock_notify": {
+        "button": "Thông báo cho tôi khi sản phẩm này có hàng",
+        "Popup_heading": "Nhận thông báo qua email khi sản phẩm này có hàng",
+        "email_placeholder": "Nhập email của bạn",
+        "submit": "Thông báo khi có hàng",
+        "Email_Body_First_Title": "Vui lòng thông báo cho tôi khi",
+        "Email_Body_Last_Title": "trở nên khả dụng"
+      },
+      "placeholder_title": "Tên sản phẩm",
+      "placeholder_price": "$0.00",
+      "preorder": "Đặt trước",
+      "out_of_stock": "Hết hàng",
+      "type": "Nhập",
+      "barcode": "Mã vạch",
+      "sku": "Mã SKU",
+      "inventory_status": {
+        "availability": "Chỉ",
+        "in_stock": "mặt hàng có sẵn trong kho!",
+        "out_of_stock": "Hết hàng!",
+        "in_stock_label": "Còn hàng",
+        "medium_stock": "Tồn kho trung bình",
+        "low_stock": "Tồn kho thấp",
+        "no_stock": "Hết hàng"
+      },
+      "discount_label": "Lưu -",
+      "include_taxes": "Đã bao gồm thuế.",
+      "shipping_policy_html": "<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">Phí vận chuyển</a> được tính khi thanh toán."
     },
     "modal": {
       "label": "Thư viện phương tiện"
+    },
+    "facets": {
+      "apply": "Ứng tuyển",
+      "clear": "Xóa",
+      "clear_all": "Xóa tất cả",
+      "from": "Từ",
+      "filter_and_sort": "Lọc và sắp xếp",
+      "filter_by_label": "Bộ lọc:",
+      "filter_button": "Bộ lọc",
+      "filters_selected": {
+        "one": "Đã chọn {{ count }}",
+        "other": "Đã chọn {{ count }}"
+      },
+      "filter_selected_accessibility": "{{ type }} ({{ count }} bộ lọc đã chọn)",
+      "show_more": "Xem thêm",
+      "show_less": "Thu gọn",
+      "max_price": "Mức giá cao nhất là {{ price }}",
+      "product_count": {
+        "one": "{{ product_count }} trên tổng số {{ count }} sản phẩm",
+        "other": "{{ product_count }} trên tổng số {{ count }} sản phẩm"
+      },
+      "product_count_simple": {
+        "one": "{{ count }} sản phẩm",
+        "other": "{{ count }} sản phẩm"
+      },
+      "reset": "Đặt lại",
+      "sort_button": "Sắp xếp",
+      "sort_by_label": "Sắp xếp theo:",
+      "to": "Đến",
+      "clear_filter": "Xóa bộ lọc"
     }
   },
   "templates": {
@@ -175,7 +285,11 @@
       "title": "Kết quả tìm kiếm",
       "page": "Trang",
       "products": "Sản phẩm",
-      "search_for": "Tìm kiếm “{{ terms }}”"
+      "search_for": "Tìm kiếm “{{ terms }}”",
+      "results_with_count_and_term": {
+        "one": "Tìm thấy {{ count }} kết quả cho “{{ terms }}”",
+        "other": "{{ count }} kết quả được tìm thấy cho “{{ terms }}”"
+      }
     },
     "cart": {
       "cart": "Giỏ hàng"
@@ -450,7 +564,17 @@
         "lh_f635tz_cart": "THÊM VÀO GIỎ HÀNG",
         "lh_h7oza_more": "ĐỌC THÊM",
         "home": "Trang chủ",
-        "lh_2spkq0_text": "Bộ lọc"
+        "lh_2spkq0_text": "Bộ lọc",
+        "lh_pcvexl_title": "SẮP XẾP THEO",
+        "lh_u4i8zz_text": "Đặt lại tất cả bộ lọc",
+        "lh_sjlit0_unavai": "KHÔNG CÓ SẴN",
+        "lh_sjlit0_soldout": "ĐÃ HẾT HÀNG",
+        "lh_sjlit0_sale": "GIẢM GIÁ",
+        "lh_sjlit0_new": "MỚI",
+        "lh_sjlit0_limited": "PHIÊN BẢN GIỚI HẠN",
+        "wishlist": "Danh sách yêu thích",
+        "lh_txhi7h_view": "Xem nhanh",
+        "lh_txhi7h_shop": "MUA NHANH"
       }
     },
     "layouthub-ec4905bc73a4a9e97cbc21df": {
@@ -632,8 +756,104 @@
         "btn_html": "<a href=\"#\" data-ga-action=\"tracking\" data-ga-label=\"Button\" data-lhlink>MUA NGAY</a>"
       },
       "gsnqESZ65p": {
-        "lh_3m58tf_item_html": "<a href=\"#\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Giới thiệu</a>"
+        "lh_3m58tf_item_html": "<a href=\"#\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Giới thiệu</a>",
+        "lh_3vivvo_item_html": "<a href=\"#\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Tính năng</a>",
+        "lh_44wixx_item_html": "<a href=\"#\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Bảng giá</a>",
+        "lh_4ea606_item_html": "<a href=\"#\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Tuyển dụng</a>",
+        "lh_4nnt2f_item_html": "<a href=\"#\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Trợ giúp</a>",
+        "lh_4x1g4o_item_html": "<a href=\"#\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Chính sách quyền riêng tư</a>",
+        "lh_a168_bottom": "© 2020, Greenliving.com"
       }
+    },
+    "layouthub-6aba5ca446efba3bf20ca1f2": {
+      "g26sshonheg": {
+        "title": "Đăng ký nhận bản tin của chúng tôi",
+        "lh_7o6w79_label": "Đăng ký"
+      }
+    },
+    "layouthub-713fc21dfd584847b3a344de": {
+      "lh_rri8sg": "Liên hệ",
+      "lh_31ntul": "Xem quy tắc số lượng",
+      "lh_fr1333": "$199.00",
+      "lh_1j2ql": "Lưu",
+      "lh_8d1sse": "Có [quantity] sản phẩm trong kho, sẵn sàng giao đi.",
+      "lh_no0d35": "Chỉ còn [quantity] sản phẩm trong kho - Đặt hàng ngay",
+      "lh_pfx4wy": "Hết hàng",
+      "lh_5mgf5t": "Ưu đãi độc quyền Ngày Phụ nữ: Giảm đến 50%",
+      "lh_18thz": "NGÀY",
+      "lh_1jex": "giờ",
+      "lh_1eq1t": "PHÚT",
+      "lh_1igqq": "SECS",
+      "lh_kfj6jf": "Gói quà tặng cho cô ấy",
+      "lh_k6kjth": "Số lượng",
+      "lh_189jrk": "Trừ",
+      "lh_1hdx6": "Cộng thêm",
+      "lh_gs43ye": "Thêm vào giỏ hàng",
+      "lh_ow4om1": "Chỉ còn [quantity] sản phẩm có sẵn trong kho.",
+      "lh_2djh5x": "Mua ngay",
+      "lh_a51y8v": "Có thể nhận hàng tại Cửa hàng Austin. Thường sẵn sàng trong vòng 24 giờ",
+      "lh_udo05u": "Xem thông tin cửa hàng",
+      "lh_dnlyyj": "Thông tin sản phẩm",
+      "lh_zhsjv": "Nội dung có thể thu gọn.",
+      "lh_ly59zi": "Cách sử dụng",
+      "lh_77hsv2": "Thành phần",
+      "lh_u50ysf": "Mua kèm với",
+      "lh_rl5eh5": "Không có đánh giá",
+      "lh_i6vtaz": "đánh giá",
+      "lh_1j2hz": "Giảm giá",
+      "lh_1eo1": "Thêm",
+      "lh_u4v3dw": "Chọn",
+      "lh_psfre7": "Tiêu đề sản phẩm mẫu",
+      "lh_t1ye9m": "Tại cửa hàng",
+      "lh_27bhhd": "Thành phần chính",
+      "lh_bfv6x6": "Phức hợp Ceramide 1%",
+      "lh_90h4b2": "Tăng cường độ ẩm và hỗ trợ phục hồi hàng rào bảo vệ da",
+      "lh_2nm4gi": "Vital ET Sinh học chức năng",
+      "lh_bu1g8j": "Với đặc tính chống oxy hóa, chống viêm mạnh mẽ",
+      "lh_i7r2r1": "Dầu hạt mắc ca",
+      "lh_8sano5": "Giàu axit béo thiết yếu, loại dầu dưỡng chất này mô phỏng (của) da",
+      "lh_jz6qxr": "Dầu hoa anh thảo",
+      "lh_ovxair": "Nguồn dồi dào axit béo thiết yếu omega-6",
+      "lh_kikrnf": "Dầu hạnh nhân ngọt",
+      "lh_z1oq0q": "Giúp phục hồi hàng rào bảo vệ da đồng thời giữ cho da mềm mại",
+      "lh_9uqjrw": "Kết quả thực tế",
+      "lh_tcufvy": "Kết quả trao quyền",
+      "lh_wudrq7": "Trước khi",
+      "lh_11m7r0": "Sau",
+      "lh_k7ytj5": "100% Hữu cơ",
+      "lh_gzhbzj": "100% thành phần hữu cơ, được lựa chọn kỹ lưỡng cho sức khỏe làn da.",
+      "lh_p2ulcy": "Không gây dị ứng",
+      "lh_ya79u1": "Không chứa các chất gây dị ứng phổ biến, phù hợp với làn da nhạy cảm.",
+      "lh_s60vw4": "Có thể tái chế",
+      "lh_9lgj5k": "Được làm với bao bì có thể tái chế để giúp giảm thiểu tác động đến môi trường.",
+      "lh_xxivde": "Cách sử dụng",
+      "lh_y0ylfc": "Bước 1: Làm sạch",
+      "lh_dzjlw4": "Làm sạch nhẹ nhàng da mặt, cổ và vùng ngực để loại bỏ tạp chất, đồng thời chuẩn bị cho da hấp thụ tối ưu.",
+      "lh_xeunu2": "Bước 2: Áp dụng",
+      "lh_i7b835": "Thoa 2–3 giọt serum lên mặt, cổ và vùng ngực trên. Dùng tay thoa đều hoặc vỗ nhẹ cho tinh chất thẩm thấu vào da.",
+      "lh_qgsv51": "Bước 3: Dưỡng ẩm",
+      "lh_w00id2": "Tiếp tục thoa kem dưỡng ẩm để khóa ẩm và củng cố hàng rào bảo vệ da, sử dụng vào buổi sáng và/hoặc buổi tối.",
+      "lh_qjg87b": "Tại sao bạn sẽ yêu thích nó",
+      "lh_hzyzd2": "Tinh chất mỏng nhẹ, tăng cường hàng rào bảo vệ da, cấp ẩm dài lâu đồng thời giữ cho làn da dịu nhẹ, mịn màng và thoải mái.",
+      "lh_4wnqm2": "- Giữ ẩm để duy trì làn da cân bằng, trông khỏe mạnh.\n- Được thiết kế để giảm thiểu cảm giác khó chịu và hỗ trợ khả năng phục hồi của da.\n- Phù hợp để sử dụng đều đặn vào buổi sáng và/hoặc buổi tối.",
+      "lh_1rsicz": "So sánh dòng sản phẩm",
+      "lh_61ojyy": "So sánh sản phẩm",
+      "lh_fj4jgc": "Sản phẩm",
+      "lh_lba5n0": "Xem chi tiết",
+      "lh_42yk8r": "Kết cấu",
+      "lh_unyp1f": "Xếp hạng",
+      "lh_55mihv": "Loại da",
+      "lh_r8zunc": "Khi nào nên sử dụng",
+      "lh_yswf5f": "Hoàn thành",
+      "lh_9lizi9": "Tôn vinh phụ nữ, mỗi ngày",
+      "lh_npytbt": "Sản phẩm liên quan",
+      "lh_les3c6": "Bạn cũng có thể thích",
+      "lh_aqer5m": "Thêm vào giỏ hàng",
+      "lh_gw6db": "Hết hàng",
+      "lh_2uasys": "Chưa có đánh giá nào",
+      "lh_2fpazs": "Ví dụ về sản phẩm của bạn",
+      "lh_ktjao6": "Xem tất cả",
+      "lh_bw92rv": "Chọn các tùy chọn"
     }
   },
   "localization": {
@@ -647,7 +867,8 @@
       "title": "Tài khoản",
       "details": "Chi tiết tài khoản",
       "view_addresses": "Xem địa chỉ",
-      "return": "Quay lại Chi tiết tài khoản"
+      "return": "Quay lại Chi tiết tài khoản",
+      "welcome": "Xin chào, {{ customer_name }}, chào mừng bạn đến với bảng điều khiển của mình!"
     },
     "account_fallback": "Tài khoản",
     "activate_account": {
@@ -693,7 +914,8 @@
       "password": "Mật khẩu",
       "title": "Đăng nhập",
       "sign_in": "Đăng nhập",
-      "submit": "Gửi"
+      "submit": "Gửi",
+      "return_to_store": "Trả hàng về cửa hàng"
     },
     "orders": {
       "title": "Lịch sử đặt hàng",
@@ -748,7 +970,8 @@
       "tracking_company": "Hãng vận chuyển",
       "tracking_number": "Số theo dõi",
       "subtotal": "Tổng phụ"
-    }
+    },
+    "dashboard": "Bảng điều khiển"
   },
   "gift_cards": {
     "issued": {
