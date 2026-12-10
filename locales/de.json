@@ -46,7 +46,12 @@
       "previous": "Vorherige Seite"
     },
     "search": {
-      "search": "Suchen"
+      "search": "Suchen",
+      "title": "Durchsuchen Sie unsere Website nach Produkten",
+      "placeholder": "Unseren Shop durchsuchen",
+      "submit": "Suche",
+      "no_results_html": "Ihre Suche nach \"{{ terms }}\" hat keine Ergebnisse geliefert.",
+      "results_for_html": "Ihre Suche nach \"{{ terms }}\" ergab Folgendes:"
     },
     "cart": {
       "view": "Meinen Warenkorb ({{ count }}) anzeigen",
@@ -57,8 +62,42 @@
       "share": "Teilen",
       "share_url": "Link",
       "success_message": "Link in die Zwischenablage kopiert",
-      "close": "Teilen schließen"
-    }
+      "close": "Teilen schließen",
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "pinterest": "Anheften",
+      "facebook_follow": "Folgen Sie uns auf Facebook",
+      "twitter_follow": "Folgen Sie uns auf Twitter",
+      "pinterest_follow": "Folgen Sie uns auf Pinterest"
+    },
+    "advance_search": {
+      "field_label_1": "Auswählen: 1",
+      "field_label_2": "2 auswählen",
+      "field_label_3": "3 auswählen",
+      "field_label_4": "Wähle 4"
+    },
+    "shipping_calculator": {
+      "button_title": "Versand",
+      "popup_title": "Versandkosten berechnen",
+      "calculate_button": "Berechnen",
+      "cancel_button": "Abbrechen",
+      "address_first_label": "Wir haben gefunden",
+      "address_second_label": "Versandkosten für Ihre Adresse",
+      "country_label": "Bitte wählen Sie ein Land",
+      "wrong_message": "Bitte geben Sie korrekte Informationen an."
+    },
+    "add_cart_note": {
+      "button_title": "Hinweis",
+      "popup_title": "Notiz für den Verkäufer hinzufügen",
+      "save_button": "Speichern",
+      "cancel_title": "Abbrechen"
+    },
+    "slider": {
+      "of": "von",
+      "next_slide": "Nach rechts wischen",
+      "previous_slide": "Nach links wischen"
+    },
+    "back_to_home_label": "Startseite"
   },
   "date_formats": {
     "month_year": "%B %Y"
@@ -85,7 +124,8 @@
     "of": "von",
     "skip_to_product_info": "Zu Produktinformationen springen",
     "total_reviews": "Bewertungen insgesamt",
-    "star_reviews_info": "{{ rating_value }} von {{ rating_max }} Sternen"
+    "star_reviews_info": "{{ rating_value }} von {{ rating_max }} Sternen",
+    "skip_to_filter_info": "Zum Filtern der Informationen springen"
   },
   "blogs": {
     "article": {
@@ -105,7 +145,9 @@
       "back_to_blog": "Zurück zum Blog",
       "share": "Diesen Artikel teilen",
       "success": "Dein Kommentar wurde erfolgreich gepostet! Vielen Dank!",
-      "success_moderated": "Dein Kommentar wurde erfolgreich gepostet. Da unser Blog moderiert wird, werden wir ihn erst kurze Zeit später veröffentlichen."
+      "success_moderated": "Dein Kommentar wurde erfolgreich gepostet. Da unser Blog moderiert wird, werden wir ihn erst kurze Zeit später veröffentlichen.",
+      "previous_blog": "Vorheriger Beitrag",
+      "next_blog": "Nächster Beitrag"
     }
   },
   "onboarding": {
@@ -150,12 +192,83 @@
         "open_featured_media": "Dargestellte Medien in Galerieansicht öffnen",
         "open_media": "Medien {{ index }} in Galerieansicht öffnen",
         "play_model": "3D-Viewer abspielen",
-        "play_video": "Video abspielen"
+        "play_video": "Video abspielen",
+        "gallery_viewer": "Galerieansicht",
+        "load_image": "Bild {{ index }} in der Galerieansicht laden",
+        "load_model": "3D-Modell {{ index }} in der Galerieansicht laden",
+        "load_video": "Video {{ index }} in der Galerieansicht abspielen",
+        "image_available": "Bild {{ index }} ist jetzt in der Galerieansicht verfügbar"
       },
-      "view_full_details": "Vollständige Details anzeigen"
+      "view_full_details": "Vollständige Details anzeigen",
+      "select_options": "Optionen auswählen",
+      "quick_view_close": "Schnellansicht schließen",
+      "new_badge": "NEU",
+      "countdown_timer": {
+        "days": "Tage",
+        "hours": "Std.",
+        "minutes": "Min",
+        "seconds": "Sek."
+      },
+      "back_in_stock_notify": {
+        "button": "Benachrichtigen Sie mich, wenn dieses Produkt verfügbar ist",
+        "Popup_heading": "Per E-Mail benachrichtigt werden, sobald dieses Produkt verfügbar ist",
+        "email_placeholder": "Geben Sie Ihre E-Mail-Adresse ein",
+        "submit": "Benachrichtigen, wenn verfügbar",
+        "Email_Body_First_Title": "Bitte benachrichtigen Sie mich, wenn",
+        "Email_Body_Last_Title": "wird verfügbar"
+      },
+      "placeholder_title": "Produkttitel",
+      "placeholder_price": "0,00 $",
+      "preorder": "Vorbestellen",
+      "out_of_stock": "Nicht auf Lager",
+      "type": "Typ",
+      "barcode": "Strichcode",
+      "sku": "Artikelnummer",
+      "inventory_status": {
+        "availability": "Nur",
+        "in_stock": "Artikel auf Lager!",
+        "out_of_stock": "Nicht auf Lager!",
+        "in_stock_label": "Auf Lager",
+        "medium_stock": "Mittlerer Lagerbestand",
+        "low_stock": "Geringer Bestand",
+        "no_stock": "Nicht auf Lager"
+      },
+      "discount_label": "Speichern -",
+      "include_taxes": "Steuern inbegriffen.",
+      "shipping_policy_html": "<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">Versand</a> wird an der Kasse berechnet."
     },
     "modal": {
       "label": "Medien-Galerie"
+    },
+    "facets": {
+      "apply": "Bewerben",
+      "clear": "Klar",
+      "clear_all": "Alles entfernen",
+      "from": "Von",
+      "filter_and_sort": "Filtern und sortieren",
+      "filter_by_label": "Filter:",
+      "filter_button": "Filter",
+      "filters_selected": {
+        "one": "{{ count }} ausgewählt",
+        "other": "{{ count }} ausgewählt"
+      },
+      "filter_selected_accessibility": "{{ type }} ({{ count }} Filter ausgewählt)",
+      "show_more": "Mehr anzeigen",
+      "show_less": "Weniger anzeigen",
+      "max_price": "Der höchste Preis beträgt {{ price }}",
+      "product_count": {
+        "one": "{{ product_count }} von {{ count }} Produkten",
+        "other": "{{ product_count }} von {{ count }} Produkten"
+      },
+      "product_count_simple": {
+        "one": "{{ count }} Produkt",
+        "other": "{{ count }} Produkte"
+      },
+      "reset": "Zurücksetzen",
+      "sort_button": "Sortieren",
+      "sort_by_label": "Sortieren nach:",
+      "to": "An",
+      "clear_filter": "Filter entfernen"
     }
   },
   "templates": {
@@ -172,7 +285,11 @@
       "title": "Suchergebnisse",
       "page": "Seite",
       "products": "Produkte",
-      "search_for": "Nach \"{{ terms }}\" suchen"
+      "search_for": "Nach \"{{ terms }}\" suchen",
+      "results_with_count_and_term": {
+        "one": "{{ count }} Ergebnis für „{{ terms }}“ gefunden",
+        "other": "{{ count }} Ergebnisse für „{{ terms }}“ gefunden"
+      }
     },
     "cart": {
       "cart": "Warenkorb"
@@ -223,7 +340,8 @@
       "login": {
         "title": "Hast du ein Konto?",
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Logge dich ein</a>, damit es beim Checkout schneller geht."
-      }
+      },
+      "remove": "Entfernen"
     },
     "footer": {
       "payment": "Zahlungsmethoden",
@@ -239,7 +357,20 @@
       "view_all_label": "Alle Produkte in der Kategorie {{ collection_name }} anzeigen"
     },
     "collection_list": {
-      "view_all": "Alle anzeigen"
+      "view_all": "Alle anzeigen",
+      "items": "Artikel",
+      "default_title": "Sammlungstitel",
+      "shop_now": "Jetzt einkaufen",
+      "descriptions": {
+        "home_and_living": "Möbel, Aufbewahrung & Haushalts-Basics",
+        "appliances": "Heißluftfritteusen, Mixer & Küchen-Essentials",
+        "electronics": "Technikzubehör, Audio & Unterhaltungselektronik für den Alltag",
+        "furniture": "Möbel für Zuhause, Büro & Alltag",
+        "sports_and_fitness": "Heimtrainer & Fitnesszubehör",
+        "baby_and_kids": "Spielzeug, Kinderprodukte & Artikel des täglichen Bedarfs",
+        "outdoor": "Outdoor-Zubehör & nützliche Outdoor-Produkte",
+        "auto_accessories": "Praktische Produkte für Ihr Auto"
+      }
     },
     "collection_template": {
       "title": "Kategorie",
@@ -268,10 +399,107 @@
       "product_count_simple": {
         "one": "{{ count }} Produkt",
         "other": "{{ count }} Produkte"
-      }
+      },
+      "divider": "Preisteiler"
     },
     "video": {
       "load_video": "Video laden: {{ description }}"
+    },
+    "layouthub-98d64cf6893729b5e51c4bf3": {
+      "Yt3mTFnMIS": {
+        "lh_f635tz_cart": "IN DEN WARENKORB",
+        "lh_h7oza_more": "MEHR ERFAHREN",
+        "home": "Startseite",
+        "lh_2spkq0_text": "Filter"
+      }
+    },
+    "layouthub-ec4905bc73a4a9e97cbc21df": {
+      "Yt3mTFnMIS": {
+        "lh_pcvexl_title": "SORTIEREN NACH",
+        "lh_pcvexk_title": "NACH FARBE FILTRIEREN",
+        "lh_pcvexj_title": "NACH GRÖSSE FILTRIEREN",
+        "lh_pcvexi_title": "PRODUKT-TAGS",
+        "lh_u4i8zz_text": "Alle Filter zurücksetzen",
+        "lh_sjlit0_unavai": "NICHT VERFÜGBAR",
+        "lh_sjlit0_soldout": "AUSVERKAUFT",
+        "lh_sjlit0_sale": "ANGEBOT",
+        "lh_sjlit0_new": "NEU",
+        "lh_sjlit0_limited": "LIMITIERTE AUFLAGE",
+        "wishlist": "Wunschliste",
+        "lh_txhi7h_view": "Schnellansicht",
+        "lh_txhi7h_shop": "SCHNELLKAUF",
+        "lh_f635tz_cart": "IN DEN WARENKORB",
+        "lh_h7oza_more": "MEHR ERFAHREN",
+        "home": "Startseite",
+        "lh_2spkq0_text": "Filter"
+      }
+    },
+    "omnise-38608bbeadcb5f2adab85773": {
+      "omnise_qps6jf": "/ Zurück bei der Arbeit, besser in Form /",
+      "omnise_4r1vk4": "Unterstützen Sie Ihren Körper bei der Arbeit",
+      "omnise_dxsp11": "Für täglichen Komfort entwickelt",
+      "omnise_q0f87b": "Unterstützt eine bessere Körperhaltung und tiefere Entspannung – ohne Druck oder komplizierte Handhabung.",
+      "omnise_funkjk": "Starte deinen Reset",
+      "omnise_l0weah": "/ Alltag /",
+      "omnise_8s1a2a": "Wenn sich dein Körper überanstrengt anfühlt",
+      "omnise_mof2qm": "Langes Sitzen, ständige Bildschirmzeit und täglicher Stress führen oft dazu, dass sich Ihr Körper verspannt und aus dem Gleichgewicht geraten anfühlt.",
+      "omnise_8oro6r": "Du brauchst keine extremen Lösungen.\nManchmal braucht dein Körper einfach sanfte Unterstützung.",
+      "omnise_8slsaw": "/ Die Lösung /",
+      "omnise_40734n": "Komfort, der zu Ihrem Arbeitstag passt",
+      "omnise_h3vqzb": "Posturify vereint benutzerfreundliche Selbstpflegeprodukte, die Ihnen dabei helfen, sich zu entspannen, wieder in Einklang zu kommen und sich zu erholen – in Ihrem eigenen Tempo.",
+      "omnise_g4h71m": "Rückenausrichtung",
+      "omnise_9znd40": "Fördert eine aufrechtere, natürlichere Körperhaltung.",
+      "omnise_ennr1u": "Kern-Support",
+      "omnise_71xrwh": "Stabile, bequeme Unterstützung für den Alltag.",
+      "omnise_ma7r1g": "/ Vergleich /",
+      "omnise_e6eqvg": "Bemerken Sie den Unterschied",
+      "omnise_88s6pw": "Kleine, konsequente Unterstützung kann zu spürbaren Veränderungen in der Art und Weise führen, wie sich Ihr Körper anfühlt und bewegt.",
+      "omnise_i8q4l7": "Probieren Sie Posturify heute aus",
+      "omnise_a1rd1a": "Setze deinen Körper zurück",
+      "omnise_h01j0d": "Lassen Sie den Alltagsstress abbauen",
+      "omnise_7810yx": "Unterstützt eine bessere Körperhaltung",
+      "omnise_4zwo20": "Schlafen Sie bequemer",
+      "omnise_2ctr": "aus",
+      "omnise_1j2ql": "Speichern",
+      "omnise_c8vedz": "Blitzangebot",
+      "omnise_8efihi": "Bis zu 30 % Rabatt, endet heute Abend!",
+      "omnise_19i0n": "Tage",
+      "omnise_1k7d": "Std.",
+      "omnise_1fekh": "Min.",
+      "omnise_1j59e": "Sek.",
+      "omnise_k6kjth": "Menge",
+      "omnise_rpr4iy": "Nur noch {stock} Artikel auf Lager.",
+      "omnise_vk1mvw": "Jetzt kaufen",
+      "omnise_wbgpjo": "Fügen Sie Ihre Überschrift hinzu",
+      "omnise_dkgfh5": "Genießen Sie kostenlosen Versand in der EU",
+      "omnise_mujqx6": "Problemlose Rückgabe",
+      "omnise_cb3d3t": "Einfach innerhalb von 30 Tagen zurückgegeben oder umgetauscht",
+      "omnise_hqldjy": "Details",
+      "omnise_wxvqcn": "Vorteile eines Haltungskorrektors",
+      "omnise_1vu16x": "Versand & Rücksendungen",
+      "omnise_uzhu4u": "Sicher & vertrauenswürdiger Checkout",
+      "omnise_6257po": "/ Ergebnisse /",
+      "omnise_mtuqgz": "Kleine Veränderungen im Laufe der Zeit",
+      "omnise_8cczzh": "„Ich hätte nicht erwartet, dass sich mein Körper mit einem so einfachen Produkt so viel wohler anfühlt.“",
+      "omnise_36rdp6": "— Emily R.",
+      "omnise_hdpv9n": "„Ich hatte Bedenken, dass es kompliziert sein könnte, aber es ist tatsächlich sehr einfach zu bedienen.“",
+      "omnise_3eekju": "— Daniel M.",
+      "omnise_t10itz": "„Es erinnert mich sanft daran, mich besser hinzusetzen und aufrecht zu stehen, ohne mich zu etwas zu zwingen.“",
+      "omnise_lkgg1v": "— Sarah L.",
+      "omnise_i4wpvu": "„Meine Schultern fühlen sich normalerweise verspannt an. Die Anwendung hat mir geholfen, mich zu entspannen.“",
+      "omnise_2tq273": "— Michael T.",
+      "omnise_4vteyc": "Unterstützen Sie Ihren Körper an jedem Arbeitstag",
+      "omnise_6i28f4": "Sanfte Unterstützung, die sich in Ihren Arbeitsalltag einfügt.",
+      "omnise_nf4ple": "Hol dir Posturify nach Hause"
+    },
+    "slideshow": {
+      "load_slide": "Folie laden",
+      "previous_slideshow": "Vorherige Folie",
+      "next_slideshow": "Nächste Folie",
+      "pause_slideshow": "Diashow anhalten",
+      "play_slideshow": "Diashow abspielen",
+      "carousel": "Karussell",
+      "slide": "Folie"
     }
   },
   "localization": {
@@ -285,7 +513,8 @@
       "title": "Konto",
       "details": "Kontodetails",
       "view_addresses": "Adressen anzeigen",
-      "return": "Zurück zu Kontodetails"
+      "return": "Zurück zu Kontodetails",
+      "welcome": "Hallo, {{ customer_name }}, willkommen in Ihrem Dashboard!"
     },
     "account_fallback": "Konto",
     "activate_account": {
@@ -331,7 +560,8 @@
       "password": "Passwort",
       "title": "Login",
       "sign_in": "Anmelden",
-      "submit": "Senden"
+      "submit": "Senden",
+      "return_to_store": "Zurück zum Shop"
     },
     "orders": {
       "title": "Bestellhistorie",
@@ -386,7 +616,8 @@
       "tracking_company": "Versanddienstleister",
       "tracking_number": "Trackingnummer",
       "subtotal": "Zwischensumme"
-    }
+    },
+    "dashboard": "Dashboard"
   },
   "gift_cards": {
     "issued": {
@@ -446,6 +677,19 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
+    }
+  },
+  "collections": {
+    "filters": {
+      "shoe_size": "Schuhgröße",
+      "clothing_size": "Kleidungsgröße",
+      "clear_shoe_size": "Schuhgröße angeben",
+      "clear_clothing_size": "Klare Kleidergröße",
+      "loading_options": "Variantenoptionen der Kollektion werden geladen…",
+      "loading_products": "Passende Produkte werden geladen…",
+      "no_matching_products": "Keine Produkte entsprechen den ausgewählten Variantenoptionen.",
+      "filtered_results_pages": "Gefilterte Ergebnisseiten",
+      "results_summary": "Zeige {{ from }}–{{ to }} von {{ count }} Produkten"
     }
   }
 }
