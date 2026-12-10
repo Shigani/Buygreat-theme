@@ -25,12 +25,21 @@
 			 {%- endif%}{%- assign color_names = '' | split: ',' -%}
 		{%- assign color_names_downcase = '' | split: ',' -%}
 		{%- assign color_values = '' | split: ','  -%}
-		{%- if shop.metafields.layouthub and shop.metafields.layouthub.colors and shop.metafields.layouthub.colors contains '|' -%}
-			{% assign colors = shop.metafields.layouthub.colors | split: '|' %}
+		{%- assign lh_swatch_palette = shop.metafields.layouthub.colors.value | default: shop.metafields.layouthub.colors %}{%- if shop.metafields.layouthub and lh_swatch_palette and lh_swatch_palette contains '|' -%}
+			{% assign colors = lh_swatch_palette | split: '|' %}
 			{%- assign color_names = colors | first | strip | split: ',' -%}
 			{%- assign color_names_downcase = colors | first | strip | downcase | split: ',' -%}
 			{%- assign color_values = colors | last | strip | split: ',' -%}
-		 {%- endif -%}<div class="lh-wrapper lh-collection-page" data-type="lh-grid" data-team="The4">
+		 {%- endif -%}<div class="lh-wrapper lh-collection-page" data-type="lh-grid" data-team="The4"
+     data-i18n-shoe-size="{{ 'collections.filters.shoe_size' | t | escape }}"
+     data-i18n-clothing-size="{{ 'collections.filters.clothing_size' | t | escape }}"
+     data-i18n-clear-shoe-size="{{ 'collections.filters.clear_shoe_size' | t | escape }}"
+     data-i18n-clear-clothing-size="{{ 'collections.filters.clear_clothing_size' | t | escape }}"
+     data-i18n-loading-options="{{ 'collections.filters.loading_options' | t | escape }}"
+     data-i18n-loading-products="{{ 'collections.filters.loading_products' | t | escape }}"
+     data-i18n-no-matches="{{ 'collections.filters.no_matching_products' | t | escape }}"
+     data-i18n-filtered-pages="{{ 'collections.filters.filtered_results_pages' | t | escape }}"
+     data-i18n-results-summary="{{ 'collections.filters.results_summary' | t: from: '__FROM__', to: '__TO__', count: '__COUNT__' | escape }}">
      
     <div class="lh-wrapper-container">
         <div class="lh-container">
@@ -77,7 +86,16 @@
    
   <div class="lh-filter-collection" style="display:none">
       <include data-name="filter" data-id="2">  
- <div class="lh-filter-content" data-size-tags="{{current_tags | size}}">
+ <div class="lh-filter-content" data-size-tags="{{current_tags | size}}"
+    
+    
+    
+    
+    
+    
+    
+    
+    >
 	<div class="lh-row lh-align-start">
 		<div class="lh-filter-block active lh-block-sort  lh-col-md-3">
 											  
@@ -148,7 +166,7 @@
                         {% if variant_filter_values != '|' %}
                             <div class="lh-filter-block active lh-block-filter-tags lh-col-md-3 lh-dynamic-variant-filter" data-variant-option="{{ variant_filter_option_name | escape }}" data-multi-select="true">
                                 <div class="title-wrapper">
-                                    <h3 class="lh-component-title">{% if filter_option_name_down == 'size' %}Clothing Size{% else %}Shoe size{% endif %}</h3>
+                                    <h3 class="lh-component-title">{% if filter_option_name_down == 'size' %}{{ 'collections.filters.clothing_size' | t }}{% else %}{{ 'collections.filters.shoe_size' | t }}{% endif %}</h3>
                                 </div>
                                 <ul class="lh-block-filter-tags lh-filter-block-content">
                                     {% for variant_filter_value in variant_filter_value_list %}
@@ -159,7 +177,7 @@
                                         {% endunless %}
                                     {% endfor %}
                                 </ul>
-                                <a href="#" class="lh-variant-filter-clear" data-option="{{ variant_filter_option_name | escape }}" style="display:none;">Clear {% if filter_option_name_down == 'size' %}Clothing Size{% else %}Shoe size{% endif %}</a>
+                                <a href="#" class="lh-variant-filter-clear" data-option="{{ variant_filter_option_name | escape }}" style="display:none;">{% if filter_option_name_down == 'size' %}{{ 'collections.filters.clear_clothing_size' | t }}{% else %}{{ 'collections.filters.clear_shoe_size' | t }}{% endif %}</a>
                             </div>
                         {% endif %}
                     {% endunless %}

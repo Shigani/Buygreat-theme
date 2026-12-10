@@ -93,6 +93,10 @@ var $this = $(this),
 	// Dynamic Shopify variant-option filtering with URL persistence.
 	// Shoe-size URL key is language-independent: ?variant_filter[shopify.shoe-size]=41
 	var variantFilterPrefix = 'variant_filter[';
+	function getVariantFilterText(attribute, fallback){
+		var value = String($dom.attr(attribute) || '').trim();
+		return !value || value.indexOf('translation missing:') === 0 ? fallback : value;
+	}
 	function getSelectedVariantOptions(){
 		var selected = {}, params = new URLSearchParams(window.location.search);
 		params.forEach(function(value, key){
@@ -176,7 +180,7 @@ var $this = $(this),
 			var values = options[option].values;
 			if(!values.length) return;
 			values.sort(function(a, b){ return compareValues(a, b, option === 'Size'); });
-			var heading = option === 'Size' ? 'Clothing Size' : 'Shoe size';
+			var heading = option === 'Size' ? getVariantFilterText('data-i18n-clothing-size', 'Clothing Size') : getVariantFilterText('data-i18n-shoe-size', 'Shoe size');
 			var $block = $('<div class="lh-filter-block active lh-block-filter-tags lh-col-md-3 lh-dynamic-variant-filter" data-multi-select="true"></div>');
 			$block.attr('data-variant-option', option);
 			$block.append($('<div class="title-wrapper"></div>').append($('<h3 class="lh-component-title"></h3>').text(heading)));
@@ -186,7 +190,7 @@ var $this = $(this),
 				$list.append($('<li class="lh-item-filter"></li>').append($link));
 			});
 			$block.append($list);
-			$block.append($('<a href="#" class="lh-variant-filter-clear" style="display:none;"></a>').attr('data-option', option).text('Clear ' + heading));
+			$block.append($('<a href="#" class="lh-variant-filter-clear" style="display:none;"></a>').attr('data-option', option).text(option === 'Size' ? getVariantFilterText('data-i18n-clear-clothing-size', 'Clear Clothing Size') : getVariantFilterText('data-i18n-clear-shoe-size', 'Clear Shoe size')));
 			$row.append($block);
 		});
 	}
@@ -334,6 +338,12 @@ var $this = $(this),
     var filteredProductCards = null;
     var filteredPageSize = 0;
     var filteredRequestToken = 0;
+    // Translation strings are rendered by Shopify's Liquid t filter in filter.lh.
+    // English fallbacks keep the UI readable if a locale key has not been installed yet.
+    function getLHVariantTranslation(attribute, fallback){
+      var value = String($collection_page.attr(attribute) || '').trim();
+      return !value || value.indexOf('translation missing:') === 0 ? fallback : value;
+    }
     var resizeImage = function(t, r) {
           try {
             if (t.indexOf('cdn.shopify.com') === -1)
@@ -401,7 +411,7 @@ var $this = $(this),
 
       if(totalPages > 1){
         if($filterContent.length){
-          $status.text('Loading collection variant options…');
+          $status.text(getLHVariantTranslation('data-i18n-loading-options', 'Loading collection variant options…'));
           $filterContent.append($status);
         }
 
@@ -487,7 +497,7 @@ var $this = $(this),
           if(!document.getElementById('lh-variant-filter-loading-style')){
             $('<style id="lh-variant-filter-loading-style">@keyframes lhVariantFilterSpin{to{transform:rotate(360deg)}}.lh-variant-filter-loading-results{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:9px 12px;margin:8px 0;font-size:12px;line-height:1.4;color:inherit;opacity:.8}.lh-variant-filter-loading-results .lh-loading-spinner{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:lhVariantFilterSpin .7s linear infinite;flex:0 0 12px}</style>').appendTo('head');
           }
-          $loading = $('<div class="lh-variant-filter-loading-results" role="status" aria-live="polite"><span class="lh-loading-spinner" aria-hidden="true"></span><span>Loading matching products…</span></div>');
+          $loading = $('<div class="lh-variant-filter-loading-results" role="status" aria-live="polite"><span class="lh-loading-spinner" aria-hidden="true"></span><span>' + getLHVariantTranslation('data-i18n-loading-products', 'Loading matching products…') + '</span></div>');
           $collection_content.before($loading);
         }
         for(var start = 0; start < pageNumbers.length; start += 4){
@@ -553,14 +563,16 @@ var $this = $(this),
       setTypeLayout(type_layout);
       window.lhVariantRenderInProgress = false;
       if(!resultCount){
-        $collection_content.html('<div class="lh-variant-filter-empty" style="width:100%;text-align:center;padding:24px 12px;">No products match the selected variant options.</div>');
+        $collection_content.html('<div class="lh-variant-filter-empty" style="width:100%;text-align:center;padding:24px 12px;">' + getLHVariantTranslation('data-i18n-no-matches', 'No products match the selected variant options.') + '</div>');
       }
 
       var from = resultCount ? startIndex + 1 : 0;
       var to = Math.min(startIndex + filteredPageSize, resultCount);
-      var paginationHtml = '<span>Showing ' + from + '–' + to + ' of ' + resultCount + ' products</span>';
+      var summaryTemplate = getLHVariantTranslation('data-i18n-results-summary', 'Showing __FROM__–__TO__ of __COUNT__ products');
+      var summaryText = summaryTemplate.replace('__FROM__', from).replace('__TO__', to).replace('__COUNT__', resultCount);
+      var paginationHtml = '<span>' + summaryText + '</span>';
       if(resultPages > 1){
-        paginationHtml += '<nav class="lh-variant-results-pagination" aria-label="Filtered results pages"><ul class="pagination">';
+        paginationHtml += '<nav class="lh-variant-results-pagination" aria-label="' + getLHVariantTranslation('data-i18n-filtered-pages', 'Filtered results pages') + '"><ul class="pagination">';
         for(var n = 1; n <= resultPages; n++){
           paginationHtml += '<li class="' + (n === pageToShow ? 'active' : '') + '"><a href="#" data-variant-page="' + n + '">' + n + '</a></li>';
         }
