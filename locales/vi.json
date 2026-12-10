@@ -46,7 +46,9 @@
       "previous": "Trang trước"
     },
     "search": {
-      "search": "Tìm kiếm"
+      "search": "Tìm kiếm",
+      "no_results_html": "Tìm kiếm của bạn cho \"{{ terms }}\" không mang lại bất kỳ kết quả nào.",
+      "results_for_html": "Kết quả tìm kiếm của bạn cho \"{{ terms }}\" như sau:"
     },
     "cart": {
       "view": "Xem giỏ hàng của tôi ({{ count }})",
@@ -58,7 +60,8 @@
       "share_url": "Liên kết",
       "success_message": "Đã sao chép liên kết vào bảng nhớ tạm",
       "close": "Đóng cửa sổ chia sẻ"
-    }
+    },
+    "back_to_home_label": "Trang chủ"
   },
   "date_formats": {
     "month_year": "%B %Y"
@@ -223,7 +226,8 @@
       "login": {
         "title": "Bạn đã có tài khoản?",
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Đăng nhập</a> để thanh toán nhanh hơn."
-      }
+      },
+      "remove": "Xóa"
     },
     "footer": {
       "payment": "Phương thức thanh toán",
@@ -239,7 +243,20 @@
       "view_all_label": "Xem toàn bộ sản phẩm trong bộ sưu tập {{ collection_name }}"
     },
     "collection_list": {
-      "view_all": "Xem tất cả"
+      "view_all": "Xem tất cả",
+      "items": "Mục",
+      "default_title": "Tiêu đề bộ sưu tập",
+      "shop_now": "Mua ngay",
+      "descriptions": {
+        "home_and_living": "Nội thất, đồ lưu trữ & nhu yếu phẩm hàng ngày",
+        "appliances": "Nồi chiên không dầu, máy xay sinh tố & đồ dùng nhà bếp thiết yếu",
+        "electronics": "Phụ kiện công nghệ, âm thanh & đồ điện tử hàng ngày",
+        "furniture": "Nội thất gia đình, văn phòng & tiện dụng",
+        "sports_and_fitness": "Thiết bị tập gym tại nhà & phụ kiện thể hình",
+        "baby_and_kids": "Đồ chơi, sản phẩm cho trẻ em & nhu yếu phẩm hàng ngày",
+        "outdoor": "Phụ kiện dã ngoại & sản phẩm dã ngoại hữu ích",
+        "auto_accessories": "Sản phẩm tiện dụng cho xe hơi của bạn"
+      }
     },
     "collection_template": {
       "title": "Bộ sưu tập",
@@ -268,10 +285,218 @@
       "product_count_simple": {
         "one": "{{ count }} sản phẩm",
         "other": "{{ count }} sản phẩm"
-      }
+      },
+      "divider": "Bộ chia giá"
     },
     "video": {
       "load_video": "Tải video: {{ description }}"
+    },
+    "layouthub-290887e7a7ad37439ca7e5fb": {
+      "lh_lf9jgh": "Trước & Sau",
+      "lh_lchs2q": "Từ trải nghiệm bình thường đến phi thường, tận hưởng vẻ đẹp chưa từng có!",
+      "lh_wudrq7": "Trước khi",
+      "lh_11m7r0": "Sau",
+      "lh_wssrvh": "Lựa chọn dành cho bạn",
+      "lh_wtvo6c": "Mở phương tiện trong hộp thoại modal",
+      "lh_psfre7": "Tiêu đề sản phẩm mẫu",
+      "lh_tn8yrd": "Chính sách của bạn nằm ở đây",
+      "lh_rri8sg": "Liên hệ"
+    },
+    "layouthub-526c243a0ccdb7e400655d2f": {
+      "lh_4z3mas": "Đôi chân nhỏ.\nNụ cười mùa hè thật tươi.",
+      "lh_y7amzs": "Một tấm đệm nước bơm hơi dịu nhẹ cho trẻ tập đi vui chơi, vận động và giải nhiệt — một cách an toàn.",
+      "lh_amer45": "Kiến tạo một mùa hè không màn hình",
+      "lh_5joxwf": "Mùa hè không màn hình bắt đầu từ đây",
+      "lh_kkp930": "Vui chơi với nước ngoài sân sau thật dễ dàng",
+      "lh_5i4szq": "Vui chơi nghịch nước an toàn cho bé nhỏ",
+      "lh_gp12mi": "Làm dịu các bé trong những ngày hè nóng nực",
+      "lh_c6tivp": "Mùa hè đến rồi - Màn hình vẫn chiếm ưu thế",
+      "lh_faxy94": "Khi trẻ ở trong nhà, các thiết bị điện tử sẽ lấp đầy thời gian của chúng.",
+      "lh_hqopze": "Cha mẹ muốn con vui chơi ngoài trời — mà không phải lo lắng về an toàn.",
+      "lh_nj2wg2": "Trò chơi mùa hè nên trông như thế nào",
+      "lh_kgzmfv": "Nước bắn tung tóe. Những đôi chân nhỏ chạy lon ton.",
+      "lh_7savnx": "Tiếng cười sảng khoái — ngay tại sân sau nhà bạn.",
+      "lh_bicb0t": "Niềm vui ngoài trời đơn giản cho trẻ nhỏ",
+      "lh_78lkhb": "Thảm phun nước bơm hơi này kết nối với vòi tưới sân vườn và tạo ra những tia nước dịu nhẹ — hoàn hảo cho các bé tập đi vui chơi ngoài trời.",
+      "lh_b5jr0": "Cạnh bơm hơi mềm mại",
+      "lh_2pwuk5": "Chất liệu không độc hại, an toàn cho trẻ em",
+      "lh_6ygow3": "Thiết kế ổn định, mỏng gọn",
+      "lh_6ci5pq": "Phun sương nhẹ nhàng",
+      "lh_g0jvyr": "Dịch vụ khách hàng",
+      "lh_axh6qg": "WhatsApp 24/7",
+      "lh_cqpo76": "Miễn phí vận chuyển",
+      "lh_bt3gvj": "Giao hàng toàn cầu\n",
+      "lh_xuhvm9": "Trả hàng miễn phí",
+      "lh_37an7r": "Miễn phí đổi trả trong 30 ngày",
+      "lh_v0kn7h": "Thanh toán an toàn",
+      "lh_zzrn6": "Visa, Mastercard, PayPal",
+      "lh_rri8sg": "Liên hệ",
+      "lh_9kftam": "Không có mục nào",
+      "lh_57tew2": "Biến sân sau thành một sân chơi dưới nước vui nhộn với thảm phun nước bơm hơi dành cho trẻ nhỏ này. Được thiết kế với các cạnh mềm mại và tia nước phun dịu nhẹ.",
+      "lh_q08uqi": "Độ tuổi khuyến nghị",
+      "lh_5e6vnc": "12 tháng - 12 năm",
+      "lh_qv4e72": "Kích thước sản phẩm",
+      "lh_pwnxbi": "‎69 x 69 x 4 inch",
+      "lh_6hbhut": "Trọng lượng mặt hàng",
+      "lh_n90vl7": "2 pound",
+      "lh_f2v1mr": "Còn [quantity] sản phẩm trong kho.",
+      "lh_w0fvxc": "🔥 Nhanh tay lên! Chỉ còn [quantity] sản phẩm trong kho.",
+      "lh_gw6db": "Hết hàng",
+      "lh_189jrk": "Trừ",
+      "lh_k6kjth": "Số lượng",
+      "lh_1hdx6": "Cộng thêm",
+      "lh_gs43ye": "Thêm vào giỏ hàng",
+      "lh_ow4om1": "Chỉ còn [quantity] sản phẩm có sẵn trong kho.",
+      "lh_2djh5x": "Mua ngay",
+      "lh_xqskk": "Mô tả",
+      "lh_uaawgl": "Không tìm thấy dữ liệu",
+      "lh_xxrtpr": "Chi tiết sản phẩm",
+      "lh_ly59zi": "Cách sử dụng",
+      "lh_7g2tw9": "An toàn & Chăm sóc",
+      "lh_oh6m9e": "Bài thuyết trình về thương hiệu của chúng ta",
+      "lh_q38js4": "Thảm phun nước này là một hoạt động ngoài trời rất vui và an toàn cho trẻ nhỏ. Chất liệu cảm giác rất bền và được hoàn thiện tốt, điều này khiến tôi yên tâm. Kích thước hoàn hảo để nhiều trẻ có thể thoải mái chơi cùng nhau. Nó giúp trẻ vui chơi trong khi giúp trẻ giải nhiệt vào những ngày nóng.",
+      "lh_qwfunh": "Michael T.",
+      "lh_4vi2o1": "Tôi mua chiếc thảm phun nước này cho bé 3 tuổi nhà mình và nó thật tuyệt vời cho những giờ vui chơi mùa hè. Nước phun đều và đủ dịu nhẹ cho trẻ nhỏ. Việc lắp đặt cực kỳ dễ dàng, chỉ mất vài phút với vòi tưới ngoài vườn của gia đình. Bé nhà tôi chơi trên đó gần như mỗi buổi chiều và vô cùng yêu thích nó.",
+      "lh_azst8x": "Eliana K.",
+      "lh_mc5ofv": "Tôi rất ngạc nhiên vì tấm thảm xịt nước này chắc chắn và chất lượng đến thế nào. Màu sắc tươi sáng cùng họa tiết sóng biển ngay lập tức thu hút sự chú ý của các con tôi. Áp lực nước có thể điều chỉnh được, nên bạn có thể dễ dàng kiểm soát độ cao của tia nước. Việc vệ sinh và làm khô tấm thảm sau khi sử dụng cũng rất nhanh chóng và tiện lợi.",
+      "lh_ihanh2": "Jessica L.",
+      "lh_t7njoz": "Tôi yêu thích cảm giác sạch thoáng, nhẹ nhàng mà sản phẩm mang lại, mụn đã giảm đáng kể và tông da của tôi trông cũng đẹp hơn. Nó đã trở thành một phần thiết yếu trong quy trình chăm sóc da của tôi.",
+      "lh_nd3y8e": "Địa chỉ tại đây.",
+      "lh_17lu39": "Mùa hè sẽ không chờ đợi",
+      "lh_jeuhk": "Trò chơi với nước dễ dàng ở sân sau cho trẻ tập đi, trước khi mùa hè trôi qua.",
+      "lh_vhmyg0": "Mang Trò Chơi Vầy Vó về nhà",
+      "lh_19i0n": "Ngày",
+      "lh_15mju7": "Giờ mở cửa",
+      "lh_pw07r5": "Phút",
+      "lh_ax2qw1": "Giây",
+      "lh_c3qd0l": "Trẻ em thật. Vui chơi thật. Niềm vui mùa hè thật."
+    },
+    "layouthub-65fe64c162142de80ac4ac7e": {
+      "iMIAElcR30": {
+        "lh_3m58tf_item_html": "<a href=\"#\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Về chúng tôi</a>",
+        "lh_3vivvo_item_html": "<a href=\"#story\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Câu chuyện</a>",
+        "lh_44wixx_item_html": "<a href=\"#benefits\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Lợi ích</a>",
+        "lh_4ea606_item_html": "<a href=\"#services\" data-ga-action=\"nav_item\" data-ga-label=\"Link item menu\" data-lhlink>Dịch vụ</a>",
+        "lh_a168_price": "24 USD",
+        "lh_a168_title_html": "mang niềm vui <br>đến bữa ăn <br>gia đình bạn",
+        "lh_a168_desc_html": "Là một bổ sung đáng giá cho mọi căn bếp, chiếc chảo chiên nhỏ chống dính kèm nắp này được chế tác từ chất liệu cao cấp.<!--lh-live-editor-->",
+        "lh_8huk_link_html": "<a href=\"#\" data-ga-action=\"btn_link\" data-ga-label=\"Button\" data-lhlink>MUA NGAY ĐỂ TRẢI NGHIỆM</a>",
+        "lh_a168_pay": "Đảm bảo hoàn tiền trong 30 ngày"
+      },
+      "6BCut52z1q": {
+        "lh_a168_title": "các tính năng đặc biệt của chảo",
+        "lh_9wid92_lable_html": "lớp phủ siêu chống dính &amp; <br>chống trầy xước",
+        "lh_9wid92_desc_html": "Được làm từ gốm và lớp phủ titan siêu chống dính và chống trầy xước. Sản phẩm giúp thực phẩm dễ dàng trượt ra khỏi bề mặt mà không cần tốn sức, đồng thời sử dụng ít dầu hoặc bơ hơn. Lớp phủ gốm đẹp mắt không chứa chất độc hại, không chứa PTFE và PFOA.<!--lh-live-editor-->",
+        "lh_a5w0bb_lable_html": "lớp chống dính bên trong bền lâu <br>giúp dễ dàng vệ sinh",
+        "lh_a5w0bb_desc_html": "Bề mặt ngoài chống dính bền bỉ và chống mài mòn giúp sản phẩm có thể rửa bằng máy rửa bát & cực kỳ dễ rửa bằng tay. Sản phẩm tiện dụng, bền bỉ và đáng tin cậy trong nhiều năm tới.<!--lh-live-editor-->",
+        "lh_af9ndk_lable": "dùng cho mọi loại bếp",
+        "lh_af9ndk_desc_html": "Sử dụng tốt trên mọi loại bếp, bao gồm bếp ga, bếp điện và bếp gốm; Có thể rửa bằng máy rửa bát / Khuyến nghị rửa bằng tay. An toàn khi dùng trong lò nướng lên đến 450°F (Nắp không an toàn khi dùng trong lò nướng)<!--lh-live-editor-->"
+      },
+      "vpu1Mw4dN8": {
+        "lh_up5omg_outstock": "Hết hàng",
+        "lh_up5omg_new": "Mới",
+        "lh_up5omg_sale": "Khuyến mãi",
+        "lh_k4hsr9_out": "Hết hàng",
+        "lh_hifzh_title": "thưởng thức bữa cơm gia đình",
+        "txt1": "Hàng Mới Về",
+        "lh_a168_pay": "áp dụng cho đơn hàng từ $35 - $1000"
+      }
+    },
+    "layouthub-98d64cf6893729b5e51c4bf3": {
+      "Yt3mTFnMIS": {
+        "lh_f635tz_cart": "THÊM VÀO GIỎ HÀNG",
+        "lh_h7oza_more": "ĐỌC THÊM",
+        "home": "Trang chủ",
+        "lh_2spkq0_text": "Bộ lọc"
+      }
+    },
+    "layouthub-ec4905bc73a4a9e97cbc21df": {
+      "Yt3mTFnMIS": {
+        "lh_pcvexl_title": "SẮP XẾP THEO",
+        "lh_pcvexk_title": "LỌC THEO MÀU",
+        "lh_pcvexj_title": "LỌC THEO KÍCH THƯỚC",
+        "lh_pcvexi_title": "THẺ SẢN PHẨM",
+        "lh_u4i8zz_text": "Đặt lại tất cả bộ lọc",
+        "lh_sjlit0_unavai": "KHÔNG CÓ SẴN",
+        "lh_sjlit0_soldout": "ĐÃ HẾT HÀNG",
+        "lh_sjlit0_sale": "GIẢM GIÁ",
+        "lh_sjlit0_new": "MỚI",
+        "lh_sjlit0_limited": "PHIÊN BẢN GIỚI HẠN",
+        "wishlist": "Danh sách yêu thích",
+        "lh_txhi7h_view": "Xem nhanh",
+        "lh_txhi7h_shop": "MUA NHANH",
+        "lh_f635tz_cart": "THÊM VÀO GIỎ HÀNG",
+        "lh_h7oza_more": "ĐỌC THÊM",
+        "home": "Trang chủ",
+        "lh_2spkq0_text": "Bộ lọc"
+      }
+    },
+    "omnise-38608bbeadcb5f2adab85773": {
+      "omnise_qps6jf": "/ Quay lại làm việc, cảm thấy khỏe hơn /",
+      "omnise_4r1vk4": "Hỗ trợ cơ thể bạn khi làm việc",
+      "omnise_dxsp11": "Được thiết kế để mang lại sự thoải mái hàng ngày",
+      "omnise_q0f87b": "Hỗ trợ tư thế tốt hơn, thư giãn sâu hơn — không gây áp lực hay phức tạp.",
+      "omnise_funkjk": "Bắt đầu quá trình thiết lập lại của bạn",
+      "omnise_l0weah": "/ Cuộc sống hàng ngày /",
+      "omnise_8s1a2a": "Khi cơ thể bạn cảm thấy làm việc quá sức",
+      "omnise_mof2qm": "Ngồi làm việc nhiều giờ, liên tục nhìn vào màn hình và căng thẳng hằng ngày thường khiến cơ thể bạn cảm thấy căng cứng, lệch tư thế.",
+      "omnise_8oro6r": "Bạn không cần những giải pháp cực đoan.Đôi khi, cơ thể bạn chỉ cần sự hỗ trợ nhẹ nhàng.",
+      "omnise_8slsaw": "/ Giải pháp /",
+      "omnise_40734n": "Sự thoải mái phù hợp với ngày làm việc của bạn",
+      "omnise_h3vqzb": "Posturify mang đến các sản phẩm tự chăm sóc dễ sử dụng, được thiết kế để giúp bạn thư giãn, điều chỉnh lại tư thế và phục hồi — theo tốc độ của riêng bạn.",
+      "omnise_g4h71m": "Căn chỉnh phía sau",
+      "omnise_9znd40": "Khuyến khích tư thế thẳng và tự nhiên hơn.",
+      "omnise_ennr1u": "Hỗ trợ cốt lõi",
+      "omnise_71xrwh": "Sự nâng đỡ ổn định, thoải mái để mang hàng ngày.",
+      "omnise_ma7r1g": "/ So sánh /",
+      "omnise_e6eqvg": "Nhận thấy sự khác biệt",
+      "omnise_88s6pw": "Sự hỗ trợ nhỏ nhưng đều đặn có thể mang lại những thay đổi đáng kể trong cảm nhận và chuyển động của cơ thể bạn.",
+      "omnise_i8q4l7": "Thử Posturify ngay hôm nay",
+      "omnise_a1rd1a": "Đặt lại cơ thể của bạn",
+      "omnise_h01j0d": "Giảm căng thẳng hằng ngày",
+      "omnise_7810yx": "Hỗ trợ tư thế tốt hơn",
+      "omnise_4zwo20": "Ngủ ngon giấc hơn",
+      "omnise_2ctr": "tắt",
+      "omnise_1j2ql": "Lưu",
+      "omnise_c8vedz": "Ưu đãi chớp nhoáng",
+      "omnise_8efihi": "Giảm đến 30%, kết thúc tối nay!",
+      "omnise_19i0n": "Ngày",
+      "omnise_1k7d": "Giờ",
+      "omnise_1fekh": "Phút",
+      "omnise_1j59e": "Giây",
+      "omnise_k6kjth": "Số lượng",
+      "omnise_rpr4iy": "Chỉ còn {stock} sản phẩm có sẵn trong kho.",
+      "omnise_vk1mvw": "Mua ngay",
+      "omnise_wbgpjo": "Thêm tiêu đề của bạn",
+      "omnise_dkgfh5": "Tận hưởng miễn phí vận chuyển tại EU",
+      "omnise_mujqx6": "Trả hàng dễ dàng",
+      "omnise_cb3d3t": "Dễ dàng được trả lại hoặc đổi trong vòng 30 ngày",
+      "omnise_hqldjy": "Chi tiết",
+      "omnise_wxvqcn": "Lợi ích của dụng cụ chỉnh tư thế",
+      "omnise_1vu16x": "Giao hàng & đổi trả",
+      "omnise_uzhu4u": "Thanh toán an toàn & đáng tin cậy",
+      "omnise_6257po": "/ Kết quả /",
+      "omnise_mtuqgz": "Những thay đổi nhỏ theo thời gian",
+      "omnise_8cczzh": "“Tôi không ngờ một sản phẩm đơn giản như vậy lại giúp cơ thể tôi cảm thấy thoải mái hơn nhiều đến thế.”",
+      "omnise_36rdp6": "— Emily R.",
+      "omnise_hdpv9n": "“Tôi đã lo là nó có thể khó sử dụng, nhưng thực ra nó rất dễ dùng.”",
+      "omnise_3eekju": "— Daniel M.",
+      "omnise_t10itz": "“Nó nhẹ nhàng nhắc tôi ngồi và đứng đúng tư thế hơn mà không gây cảm giác gượng ép.”",
+      "omnise_lkgg1v": "— Sarah L.",
+      "omnise_i4wpvu": "“Vai tôi thường xuyên bị căng. Sử dụng sản phẩm này giúp tôi cảm thấy thư giãn hơn.”",
+      "omnise_2tq273": "— Michael T.",
+      "omnise_4vteyc": "Hỗ trợ cơ thể bạn, mỗi ngày đi làm",
+      "omnise_6i28f4": "Sự hỗ trợ nhẹ nhàng được thiết kế để phù hợp với quy trình làm việc hàng ngày của bạn.",
+      "omnise_nf4ple": "Mang Posturify về nhà"
+    },
+    "slideshow": {
+      "load_slide": "Tải slide",
+      "previous_slideshow": "Slide trước",
+      "next_slideshow": "Trang tiếp theo",
+      "pause_slideshow": "Tạm dừng trình chiếu",
+      "play_slideshow": "Trình chiếu ảnh",
+      "carousel": "Vòng quay",
+      "slide": "Trượt"
     }
   },
   "localization": {
@@ -446,6 +671,15 @@
       "signup_form_email_label": "Email",
       "signup_form_success": "We will send you an email right before we open!",
       "password_link": "Enter using password"
+    }
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "pending_payment": {
+          "open_test_payment": "Mở thanh toán thử nghiệm"
+        }
+      }
     }
   }
 }
