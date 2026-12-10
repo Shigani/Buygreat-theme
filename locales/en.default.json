@@ -98,19 +98,7 @@
       "previous_slide": "Slide left"
     }
   },
-  "collections": {
-    "filters": {
-      "shoe_size": "Shoe size",
-      "clothing_size": "Clothing Size",
-      "clear_shoe_size": "Clear Shoe size",
-      "clear_clothing_size": "Clear Clothing Size",
-      "loading_options": "Loading collection variant options…",
-      "loading_products": "Loading matching products…",
-      "no_matching_products": "No products match the selected variant options.",
-      "filtered_results_pages": "Filtered results pages",
-      "results_summary": "Showing {{ from }}–{{ to }} of {{ count }} products"
-    }
-  },
+  
   "date_formats": {
     "month_year": "%B %Y"
   },
